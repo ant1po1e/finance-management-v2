@@ -1,0 +1,145 @@
+<Window x:Class="TabunganCeritanya.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctl="clr-namespace:TabunganCeritanya.Controls"
+        Title="Tabungan Ceritanya"
+        Width="1180" Height="760" MinWidth="1000" MinHeight="740"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBgBrush}"
+        FontFamily="{DynamicResource AppFont}" FontSize="14"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <Grid>
+
+        <Grid>
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Dialogs.IsOpen}" Value="True">
+                            <Setter Property="IsHitTestVisible" Value="False"/>
+                            <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="248"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0">
+                <DockPanel Margin="18,26,18,20" LastChildFill="True">
+
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,0,0,34">
+                        <Border Width="42" Height="42" CornerRadius="13"
+                                Background="{DynamicResource LogoGradientBrush}">
+                            <ctl:Icon Data="{DynamicResource IconWallet}" IconSize="22" Foreground="White"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Tabungan Ceritanya" FontSize="15" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Personal finance tracker" Style="{StaticResource Caption}"
+                                       FontSize="11.5" Margin="0,1,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Caption}" FontSize="11.5"
+                               Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"
+                               Margin="8,0,0,0"
+                               Text="Version 3.0 · Data is stored on this device"/>
+
+                    <StackPanel>
+                        <TextBlock Text="MENU" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextMutedBrush}" Margin="14,0,0,10"/>
+
+                        <RadioButton Style="{StaticResource NavButton}" Content="Overview"
+                                     Tag="{DynamicResource IconHome}"
+                                     IsChecked="{Binding SelectedPage, Converter={StaticResource EnumBool}, ConverterParameter=Dashboard}"/>
+                        <RadioButton Style="{StaticResource NavButton}" Content="Transactions"
+                                     Tag="{DynamicResource IconList}"
+                                     IsChecked="{Binding SelectedPage, Converter={StaticResource EnumBool}, ConverterParameter=Logs}"/>
+                        <RadioButton Style="{StaticResource NavButton}" Content="Charts"
+                                     Tag="{DynamicResource IconChart}"
+                                     IsChecked="{Binding SelectedPage, Converter={StaticResource EnumBool}, ConverterParameter=Graph}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" Focusable="False"/>
+        </Grid>
+
+        <Grid Background="{DynamicResource ScrimBrush}">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Dialogs.IsOpen}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                         From="0" To="1" Duration="0:0:0.15"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+
+            <ContentControl Content="{Binding Dialogs.Current}" Focusable="False"
+                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Grid>
+
+        <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,32"
+                Padding="16,12" CornerRadius="12" IsHitTestVisible="False"
+                Background="{DynamicResource TooltipBrush}">
+            <Border.RenderTransform>
+                <TranslateTransform Y="12"/>
+            </Border.RenderTransform>
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Opacity" Value="0"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Toast.IsVisible}" Value="True">
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18"/>
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                         To="0" Duration="0:0:0.18"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                            <DataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"/>
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                         To="12" Duration="0:0:0.2"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+
+            <StackPanel Orientation="Horizontal">
+                <Border Width="22" Height="22" CornerRadius="11"
+                        Background="{DynamicResource IncomeStrongBrush}">
+                    <ctl:Icon Data="{DynamicResource IconCheck}" IconSize="14" StrokeThickness="3"
+                              Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="{Binding Toast.Message}" Margin="12,0,2,0" VerticalAlignment="Center"
+                           Foreground="White" FontWeight="Medium"/>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Window>
