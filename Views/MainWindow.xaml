@@ -64,7 +64,7 @@
                         <TextBlock Style="{StaticResource Caption}" FontSize="11.5"
                                    Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"
                                    Margin="8,0,0,0"
-                                   Text="Version 3.0 · Data is stored on this device"/>
+                                   Text="Version 3.1 · Data is stored on this device"/>
                     </StackPanel>
 
                     <StackPanel>
