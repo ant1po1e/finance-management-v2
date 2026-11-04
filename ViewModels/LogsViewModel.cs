@@ -12,7 +12,15 @@ public enum TermFilter
     All,
     First,
     Second,
-    Third
+    Third,
+    Custom
+}
+
+public enum TypeFilter
+{
+    All,
+    Income,
+    Expense
 }
 
 public sealed class LogsViewModel : PageViewModel
@@ -22,6 +30,8 @@ public sealed class LogsViewModel : PageViewModel
     private readonly ToastService _toast;
     private readonly FileDialogService _files;
     private readonly ExcelExportService _exporter;
+    private readonly Action _dataChanged;
+    private readonly PrivacyService _privacy;
 
     private IReadOnlyList<Transaction> _all = Array.Empty<Transaction>();
     private IReadOnlyList<Transaction> _filtered = Array.Empty<Transaction>();
@@ -29,18 +39,24 @@ public sealed class LogsViewModel : PageViewModel
 
     private string _searchText = "";
     private TermFilter _selectedTerm;
+    private TypeFilter _selectedType = TypeFilter.All;
+    private int _year = DateTime.Now.Year;
+    private DateTime? _fromDate;
+    private DateTime? _toDate;
     private string _countText = "";
     private string _incomeText = "";
     private string _expenseText = "";
 
     public LogsViewModel(TransactionRepository repository, DialogService dialogs, ToastService toast,
-        FileDialogService files, ExcelExportService exporter)
+        FileDialogService files, ExcelExportService exporter, PrivacyService privacy, Action dataChanged)
     {
         _repository = repository;
         _dialogs = dialogs;
         _toast = toast;
         _files = files;
         _exporter = exporter;
+        _dataChanged = dataChanged;
+        _privacy = privacy;
 
         _selectedTerm = DateTime.Now.Month switch
         {
@@ -49,10 +65,15 @@ public sealed class LogsViewModel : PageViewModel
             _ => TermFilter.Third
         };
 
+        PreviousYearCommand = new RelayCommand(() => Year--, () => Year > 2000);
+        NextYearCommand = new RelayCommand(() => Year++, () => Year < DateTime.Now.Year);
+
         EditCommand = new AsyncRelayCommand(EditAsync);
-        DeleteCommand = new AsyncRelayCommand(DeleteAsync);
+        DeleteCommand = new RelayCommand(Delete);
         ExportCommand = new AsyncRelayCommand(ExportAsync);
     }
+
+    public PrivacyService Privacy => _privacy;
 
     public string SearchText
     {
@@ -68,9 +89,61 @@ public sealed class LogsViewModel : PageViewModel
         get => _selectedTerm;
         set
         {
-            if (Set(ref _selectedTerm, value)) ApplyFilter();
+            if (!Set(ref _selectedTerm, value)) return;
+
+            if (value == TermFilter.Custom && _fromDate is null && _toDate is null)
+            {
+                _fromDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+                _toDate = DateTime.Today;
+                OnPropertyChanged(nameof(FromDate));
+                OnPropertyChanged(nameof(ToDate));
+            }
+
+            OnPropertyChanged(nameof(ShowYearPicker));
+            OnPropertyChanged(nameof(ShowCustomRange));
+            ApplyFilter();
         }
     }
+
+    public TypeFilter SelectedType
+    {
+        get => _selectedType;
+        set
+        {
+            if (Set(ref _selectedType, value)) ApplyFilter();
+        }
+    }
+
+    public int Year
+    {
+        get => _year;
+        set
+        {
+            if (Set(ref _year, value)) ApplyFilter();
+        }
+    }
+
+    public DateTime? FromDate
+    {
+        get => _fromDate;
+        set
+        {
+            if (Set(ref _fromDate, value)) ApplyFilter();
+        }
+    }
+
+    public DateTime? ToDate
+    {
+        get => _toDate;
+        set
+        {
+            if (Set(ref _toDate, value)) ApplyFilter();
+        }
+    }
+
+    public bool ShowYearPicker => SelectedTerm is TermFilter.First or TermFilter.Second or TermFilter.Third;
+
+    public bool ShowCustomRange => SelectedTerm == TermFilter.Custom;
 
     public IReadOnlyList<TransactionItem> Items
     {
@@ -88,7 +161,7 @@ public sealed class LogsViewModel : PageViewModel
 
     public string EmptyHint => _all.Count == 0
         ? "Record your first income or expense on the Overview page."
-        : "Try changing your search or choose a different period.";
+        : "Try changing your search or filters.";
 
     public string CountText { get => _countText; private set => Set(ref _countText, value); }
     public string IncomeText { get => _incomeText; private set => Set(ref _incomeText, value); }
@@ -96,12 +169,15 @@ public sealed class LogsViewModel : PageViewModel
 
     public string PeriodText => SelectedTerm switch
     {
-        TermFilter.First => $"January – April {DateTime.Now.Year}",
-        TermFilter.Second => $"May – August {DateTime.Now.Year}",
-        TermFilter.Third => $"September – December {DateTime.Now.Year}",
+        TermFilter.First => $"January – April {Year}",
+        TermFilter.Second => $"May – August {Year}",
+        TermFilter.Third => $"September – December {Year}",
+        TermFilter.Custom => CustomRangeText(),
         _ => "All time"
     };
 
+    public ICommand PreviousYearCommand { get; }
+    public ICommand NextYearCommand { get; }
     public ICommand EditCommand { get; }
     public ICommand DeleteCommand { get; }
     public ICommand ExportCommand { get; }
@@ -112,21 +188,44 @@ public sealed class LogsViewModel : PageViewModel
         ApplyFilter();
     }
 
+    private string CustomRangeText() => (FromDate, ToDate) switch
+    {
+        ({ } start, { } end) => $"{Formatters.Date(start)} – {Formatters.Date(end)}",
+        ({ } start, null) => $"From {Formatters.Date(start)}",
+        (null, { } end) => $"Until {Formatters.Date(end)}",
+        _ => "Any date"
+    };
+
     private void ApplyFilter()
     {
         IEnumerable<Transaction> query = _all;
 
-        if (SelectedTerm != TermFilter.All)
+        switch (SelectedTerm)
         {
-            int year = DateTime.Now.Year;
-            var (first, last) = SelectedTerm switch
-            {
-                TermFilter.First => (1, 4),
-                TermFilter.Second => (5, 8),
-                _ => (9, 12)
-            };
+            case TermFilter.First or TermFilter.Second or TermFilter.Third:
+                var (first, last) = SelectedTerm switch
+                {
+                    TermFilter.First => (1, 4),
+                    TermFilter.Second => (5, 8),
+                    _ => (9, 12)
+                };
 
-            query = query.Where(t => t.Date.Year == year && t.Date.Month >= first && t.Date.Month <= last);
+                query = query.Where(t => t.Date.Year == Year && t.Date.Month >= first && t.Date.Month <= last);
+                break;
+
+            case TermFilter.Custom:
+                if (FromDate is { } start)
+                    query = query.Where(t => t.Date.Date >= start.Date);
+
+                if (ToDate is { } end)
+                    query = query.Where(t => t.Date.Date <= end.Date);
+                break;
+        }
+
+        if (SelectedType != TypeFilter.All)
+        {
+            var type = SelectedType == TypeFilter.Income ? TransactionType.Income : TransactionType.Expense;
+            query = query.Where(t => t.Type == type);
         }
 
         string keyword = SearchText.Trim();
@@ -157,9 +256,7 @@ public sealed class LogsViewModel : PageViewModel
 
         if (keyword.Length >= 3)
         {
-            string typeLabel = t.Type == TransactionType.Expense
-                ? "Expense"
-                : "Income";
+            string typeLabel = t.Type == TransactionType.Expense ? "Expense" : "Income";
 
             if (typeLabel.Contains(keyword, cmp))
                 return true;
@@ -190,21 +287,20 @@ public sealed class LogsViewModel : PageViewModel
         _toast.Show("Transaction updated");
     }
 
-    private async Task DeleteAsync(object? parameter)
+    private void Delete(object? parameter)
     {
         if (parameter is not TransactionItem item) return;
 
-        bool confirmed = await _dialogs.ConfirmAsync(
-            "Delete transaction?",
-            $"\"{item.Title}\" ({item.AmountText}) will be permanently deleted.",
-            "Delete",
-            isDanger: true);
+        var model = item.Model;
 
-        if (!confirmed) return;
-
-        _repository.Delete(item.Model.Id);
+        _repository.Delete(model.Id);
         Refresh();
-        _toast.Show("Transaction deleted");
+
+        _toast.Show("Transaction deleted", "Undo", () =>
+        {
+            _repository.Restore(model);
+            _dataChanged();
+        });
     }
 
     private async Task ExportAsync()

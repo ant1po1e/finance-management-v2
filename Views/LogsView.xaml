@@ -26,44 +26,87 @@
                 <TextBlock Text="{Binding PeriodText}" Style="{StaticResource PageSubtitle}"/>
             </StackPanel>
 
-            <Button Style="{StaticResource SecondaryButton}" Command="{Binding ExportCommand}"
-                    HorizontalAlignment="Right" VerticalAlignment="Top"
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                <Button Style="{StaticResource PrivacyToggleButton}" Margin="0,0,10,0"/>
+                <Button Style="{StaticResource SecondaryButton}" Command="{Binding ExportCommand}"
                     ToolTip="Export the current list to an Excel file">
                 <StackPanel Orientation="Horizontal">
                     <ctl:Icon Data="{DynamicResource IconDownload}" IconSize="18"/>
                     <TextBlock Text="Export Excel" Margin="8,0,0,0"/>
                 </StackPanel>
             </Button>
-        </Grid>
-
-        <Grid Grid.Row="1" Margin="0,24,0,18">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" MaxWidth="360"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-
-            <Grid Grid.Column="0">
-                <TextBox Style="{StaticResource ModernTextBox}"
-                         Padding="44,0,14,0"
-                         ctl:InputAssist.Placeholder="Search reason, type, date, or amount"
-                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
-                <ctl:Icon Data="{DynamicResource IconSearch}" IconSize="18" IsHitTestVisible="False"
-                          Foreground="{DynamicResource TextMutedBrush}"
-                          HorizontalAlignment="Left" VerticalAlignment="Center" Margin="15,0,0,0"/>
-            </Grid>
-
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="20,0,0,0">
-                <RadioButton Style="{StaticResource ChipRadio}" Content="All"
-                             IsChecked="{Binding SelectedTerm, Converter={StaticResource EnumBool}, ConverterParameter=All}"/>
-                <RadioButton Style="{StaticResource ChipRadio}" Content="Jan – Apr"
-                             IsChecked="{Binding SelectedTerm, Converter={StaticResource EnumBool}, ConverterParameter=First}"/>
-                <RadioButton Style="{StaticResource ChipRadio}" Content="May – Aug"
-                             IsChecked="{Binding SelectedTerm, Converter={StaticResource EnumBool}, ConverterParameter=Second}"/>
-                <RadioButton Style="{StaticResource ChipRadio}" Content="Sep – Dec"
-                             IsChecked="{Binding SelectedTerm, Converter={StaticResource EnumBool}, ConverterParameter=Third}"/>
             </StackPanel>
         </Grid>
+
+        <StackPanel Grid.Row="1" Margin="0,24,0,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="360"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    <TextBox Style="{StaticResource ModernTextBox}"
+                             Padding="44,0,14,0"
+                             ctl:InputAssist.Placeholder="Search reason, type, date, or amount"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+                    <ctl:Icon Data="{DynamicResource IconSearch}" IconSize="18" IsHitTestVisible="False"
+                              Foreground="{DynamicResource TextMutedBrush}"
+                              HorizontalAlignment="Left" VerticalAlignment="Center" Margin="15,0,0,0"/>
+                </Grid>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="20,0,0,0">
+                    <RadioButton Style="{StaticResource ChipRadio}" Content="All"
+                                 IsChecked="{Binding SelectedType, Converter={StaticResource EnumBool}, ConverterParameter=All}"/>
+                    <RadioButton Style="{StaticResource IncomeChip}" Content="Income"
+                                 IsChecked="{Binding SelectedType, Converter={StaticResource EnumBool}, ConverterParameter=Income}"/>
+                    <RadioButton Style="{StaticResource ExpenseChip}" Content="Expense" Margin="0"
+                                 IsChecked="{Binding SelectedType, Converter={StaticResource EnumBool}, ConverterParameter=Expense}"/>
+                </StackPanel>
+            </Grid>
+
+            <WrapPanel Margin="0,12,0,0">
+                <StackPanel Orientation="Horizontal" Margin="0,0,12,10">
+                    <RadioButton Style="{StaticResource ChipRadio}" Content="All time"
+                                 IsChecked="{Binding SelectedTerm, Converter={StaticResource EnumBool}, ConverterParameter=All}"/>
+                    <RadioButton Style="{StaticResource ChipRadio}" Content="Jan – Apr"
+                                 IsChecked="{Binding SelectedTerm, Converter={StaticResource EnumBool}, ConverterParameter=First}"/>
+                    <RadioButton Style="{StaticResource ChipRadio}" Content="May – Aug"
+                                 IsChecked="{Binding SelectedTerm, Converter={StaticResource EnumBool}, ConverterParameter=Second}"/>
+                    <RadioButton Style="{StaticResource ChipRadio}" Content="Sep – Dec"
+                                 IsChecked="{Binding SelectedTerm, Converter={StaticResource EnumBool}, ConverterParameter=Third}"/>
+                    <RadioButton Style="{StaticResource ChipRadio}" Content="Custom" Margin="0"
+                                 IsChecked="{Binding SelectedTerm, Converter={StaticResource EnumBool}, ConverterParameter=Custom}"/>
+                </StackPanel>
+
+                <Border CornerRadius="8" Padding="3" VerticalAlignment="Center" Margin="0,0,12,10"
+                        Background="{DynamicResource ControlBgBrush}"
+                        BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
+                        Visibility="{Binding ShowYearPicker, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource IconButton}" Width="32" Height="32"
+                                Command="{Binding PreviousYearCommand}" ToolTip="Previous year">
+                            <ctl:Icon Data="{DynamicResource IconChevronLeft}" IconSize="16"/>
+                        </Button>
+                        <TextBlock Text="{Binding Year}" MinWidth="56" TextAlignment="Center"
+                                   VerticalAlignment="Center" FontWeight="SemiBold"/>
+                        <Button Style="{StaticResource IconButton}" Width="32" Height="32"
+                                Command="{Binding NextYearCommand}" ToolTip="Next year">
+                            <ctl:Icon Data="{DynamicResource IconChevronRight}" IconSize="16"/>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,10"
+                            Visibility="{Binding ShowCustomRange, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="From" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ctl:DateField Width="150" Height="40" SelectedDate="{Binding FromDate, Mode=TwoWay}"/>
+                    <TextBlock Text="To" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="14,0,8,0"/>
+                    <ctl:DateField Width="150" Height="40" SelectedDate="{Binding ToDate, Mode=TwoWay}"/>
+                </StackPanel>
+            </WrapPanel>
+        </StackPanel>
 
         <Border Grid.Row="2" Style="{StaticResource Card}" Padding="8">
             <Grid>
@@ -78,9 +121,9 @@
                         <TextBlock Text="{Binding CountText}" Style="{StaticResource Caption}"
                                    FontWeight="SemiBold" VerticalAlignment="Center"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <TextBlock Text="{Binding IncomeText}" FontWeight="SemiBold" FontSize="13"
+                            <TextBlock Style="{StaticResource BlurWhenHidden}" Text="{Binding IncomeText}" FontWeight="SemiBold" FontSize="13"
                                        Foreground="{DynamicResource IncomeTextBrush}"/>
-                            <TextBlock Text="{Binding ExpenseText}" FontWeight="SemiBold" FontSize="13"
+                            <TextBlock Style="{StaticResource BlurWhenHidden}" Text="{Binding ExpenseText}" FontWeight="SemiBold" FontSize="13"
                                        Foreground="{DynamicResource ExpenseTextBrush}" Margin="18,0,0,0"/>
                         </StackPanel>
                     </Grid>
@@ -97,17 +140,31 @@
                          KeyboardNavigation.TabNavigation="Continue">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Border x:Name="Row" Padding="14,12" CornerRadius="12" Background="Transparent">
+                            <Border x:Name="Row" Padding="14,12" CornerRadius="8" Background="Transparent">
                                 <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid>
+                                        <Grid.Style>
+                                            <Style TargetType="Grid">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.Privacy.IsHidden, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
+                                                        <Setter Property="Effect" Value="{DynamicResource PrivacyBlurSmall}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Grid.Style>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="Auto" MinWidth="150"/>
-                                        <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <Border Grid.Column="0" Width="42" Height="42" CornerRadius="13">
+                                    <Border Grid.Column="0" Width="42" Height="42" CornerRadius="10">
                                         <Border.Style>
                                             <Style TargetType="Border">
                                                 <Setter Property="Background" Value="{DynamicResource IncomeSoftBrush}"/>
@@ -143,7 +200,7 @@
                                                    Margin="0,3,0,0"/>
                                     </StackPanel>
 
-                                    <Border Grid.Column="2" CornerRadius="8" Padding="10,4" VerticalAlignment="Center"
+                                    <Border Grid.Column="2" CornerRadius="6" Padding="10,4" VerticalAlignment="Center"
                                             Margin="0,0,12,0">
                                         <Border.Style>
                                             <Style TargetType="Border">
@@ -183,7 +240,9 @@
                                         </TextBlock.Style>
                                     </TextBlock>
 
-                                    <StackPanel Grid.Column="4" Orientation="Horizontal" Margin="14,0,0,0">
+                                    </Grid>
+
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="14,0,0,0">
                                         <Button Style="{StaticResource IconButton}" ToolTip="Edit"
                                                 Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                 CommandParameter="{Binding}">

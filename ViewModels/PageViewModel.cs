@@ -4,7 +4,8 @@ public enum AppPage
 {
     Dashboard,
     Logs,
-    Graph
+    Graph,
+    Settings
 }
 
 public abstract class PageViewModel : ViewModelBase

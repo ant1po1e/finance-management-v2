@@ -20,7 +20,7 @@
         </EventTrigger>
     </UserControl.Triggers>
 
-    <Border x:Name="Card" Style="{StaticResource ElevatedCard}" CornerRadius="20" Padding="28"
+    <Border x:Name="Card" Style="{StaticResource ElevatedCard}" CornerRadius="14" Padding="28"
             RenderTransformOrigin="0.5,0.5">
         <Border.RenderTransform>
             <ScaleTransform ScaleX="1" ScaleY="1"/>

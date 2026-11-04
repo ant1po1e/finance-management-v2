@@ -1,0 +1,26 @@
+<UserControl x:Class="TabunganCeritanya.Views.LockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="clr-namespace:TabunganCeritanya.Controls">
+
+    <Grid Background="{DynamicResource AppBgBrush}">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <Border Width="56" Height="56" CornerRadius="12" HorizontalAlignment="Center"
+                    Background="{DynamicResource LogoGradientBrush}">
+                <ctl:Icon Data="{DynamicResource IconLock}" IconSize="26" Foreground="White"
+                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+            <TextBlock Text="Tabungan Ceritanya" Style="{StaticResource PageTitle}" FontSize="22"
+                       HorizontalAlignment="Center" Margin="0,18,0,0"/>
+            <TextBlock Text="Enter your PIN to continue" Style="{StaticResource PageSubtitle}"
+                       HorizontalAlignment="Center" Margin="0,6,0,26"/>
+
+            <ctl:PinPad DataContext="{Binding Entry}"/>
+
+            <TextBlock Style="{StaticResource ErrorText}" Text="{Binding Error}" MinHeight="20"
+                       TextAlignment="Center" Margin="0,16,0,0"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

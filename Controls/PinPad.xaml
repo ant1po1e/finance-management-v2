@@ -1,0 +1,53 @@
+<UserControl x:Class="TabunganCeritanya.Controls.PinPad"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="clr-namespace:TabunganCeritanya.Controls"
+             Focusable="True" IsTabStop="True" FocusVisualStyle="{x:Null}">
+
+    <StackPanel HorizontalAlignment="Center">
+
+        <ItemsControl ItemsSource="{Binding Dots}" HorizontalAlignment="Center" Margin="0,0,0,26"
+                      Focusable="False" IsTabStop="False">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Ellipse Width="14" Height="14" Margin="8,0" StrokeThickness="2">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill" Value="Transparent"/>
+                                <Setter Property="Stroke" Value="{DynamicResource TextMutedBrush}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding}" Value="True">
+                                        <Setter Property="Fill" Value="{DynamicResource PrimaryBrush}"/>
+                                        <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <UniformGrid Columns="3" Width="258" HorizontalAlignment="Center">
+            <Button Style="{StaticResource KeypadButton}" Content="1" Command="{Binding DigitCommand}" CommandParameter="1"/>
+            <Button Style="{StaticResource KeypadButton}" Content="2" Command="{Binding DigitCommand}" CommandParameter="2"/>
+            <Button Style="{StaticResource KeypadButton}" Content="3" Command="{Binding DigitCommand}" CommandParameter="3"/>
+            <Button Style="{StaticResource KeypadButton}" Content="4" Command="{Binding DigitCommand}" CommandParameter="4"/>
+            <Button Style="{StaticResource KeypadButton}" Content="5" Command="{Binding DigitCommand}" CommandParameter="5"/>
+            <Button Style="{StaticResource KeypadButton}" Content="6" Command="{Binding DigitCommand}" CommandParameter="6"/>
+            <Button Style="{StaticResource KeypadButton}" Content="7" Command="{Binding DigitCommand}" CommandParameter="7"/>
+            <Button Style="{StaticResource KeypadButton}" Content="8" Command="{Binding DigitCommand}" CommandParameter="8"/>
+            <Button Style="{StaticResource KeypadButton}" Content="9" Command="{Binding DigitCommand}" CommandParameter="9"/>
+            <Border/>
+            <Button Style="{StaticResource KeypadButton}" Content="0" Command="{Binding DigitCommand}" CommandParameter="0"/>
+            <Button Style="{StaticResource KeypadButton}" Command="{Binding BackspaceCommand}">
+                <ctl:Icon Data="{DynamicResource IconBackspace}" IconSize="24"/>
+            </Button>
+        </UniformGrid>
+    </StackPanel>
+</UserControl>

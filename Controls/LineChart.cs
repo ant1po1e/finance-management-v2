@@ -216,7 +216,7 @@ public sealed class LineChart : FrameworkElement
         double top = plot.Top + 6;
         var box = new Rect(left, top, width, height);
 
-        dc.DrawRoundedRectangle(TooltipBackground, null, box, 10, 10);
+        dc.DrawRoundedRectangle(TooltipBackground, null, box, 8, 8);
 
         double cursorY = box.Top + padding;
         dc.DrawText(title, new Point(box.Left + padding, cursorY));

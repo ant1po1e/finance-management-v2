@@ -16,4 +16,15 @@ public sealed class FileDialogService
 
         return dialog.ShowDialog() == true ? dialog.FileName : null;
     }
+
+    public string? PickOpenPath(string filter)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Filter = filter,
+            CheckFileExists = true
+        };
+
+        return dialog.ShowDialog() == true ? dialog.FileName : null;
+    }
 }

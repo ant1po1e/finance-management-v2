@@ -16,6 +16,14 @@
         <views:GraphView/>
     </DataTemplate>
 
+    <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+        <views:SettingsView/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:PinDialogViewModel}">
+        <views:PinDialogView/>
+    </DataTemplate>
+
     <DataTemplate DataType="{x:Type vm:MessageDialogViewModel}">
         <views:MessageDialogView/>
     </DataTemplate>
@@ -26,13 +34,22 @@
 
     <DataTemplate x:Key="TransactionCompactTemplate" DataType="{x:Type vm:TransactionItem}">
         <Grid Margin="0,0,0,16">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding DataContext.Privacy.IsHidden, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="True">
+                            <Setter Property="Effect" Value="{DynamicResource PrivacyBlurSmall}"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Width="40" Height="40" CornerRadius="12">
+            <Border Grid.Column="0" Width="40" Height="40" CornerRadius="8">
                 <Border.Style>
                     <Style TargetType="Border">
                         <Setter Property="Background" Value="{DynamicResource IncomeSoftBrush}"/>

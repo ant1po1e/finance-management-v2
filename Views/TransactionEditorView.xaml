@@ -21,7 +21,7 @@
         </EventTrigger>
     </UserControl.Triggers>
 
-    <Border x:Name="Card" Style="{StaticResource ElevatedCard}" CornerRadius="20" Padding="28"
+    <Border x:Name="Card" Style="{StaticResource ElevatedCard}" CornerRadius="14" Padding="28"
             RenderTransformOrigin="0.5,0.5">
         <Border.RenderTransform>
             <ScaleTransform ScaleX="1" ScaleY="1"/>
@@ -62,9 +62,7 @@
                      Text="{Binding Reason, UpdateSourceTrigger=PropertyChanged}"/>
 
             <TextBlock Text="Date" Style="{StaticResource FieldLabel}" Margin="0,18,0,8"/>
-            <DatePicker SelectedDate="{Binding Date, Mode=TwoWay}" Height="46" FontSize="14"
-                        VerticalContentAlignment="Center" Padding="8,0"
-                        BorderBrush="{DynamicResource LineBrush}"/>
+            <ctl:DateField SelectedDate="{Binding Date, Mode=TwoWay}" Height="46"/>
 
             <TextBlock Style="{StaticResource ErrorText}" Margin="2,14,0,0"
                        Text="{Binding Error}"

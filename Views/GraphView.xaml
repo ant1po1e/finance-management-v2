@@ -26,8 +26,10 @@
                 <TextBlock Text="Monthly income vs expenses" Style="{StaticResource PageSubtitle}"/>
             </StackPanel>
 
-            <Border HorizontalAlignment="Right" VerticalAlignment="Top" CornerRadius="12" Padding="4"
-                    Background="{DynamicResource SurfaceBrush}"
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                <Button Style="{StaticResource PrivacyToggleButton}" Height="48" Margin="0,0,10,0" VerticalAlignment="Top"/>
+                <Border HorizontalAlignment="Right" VerticalAlignment="Top" CornerRadius="8" Padding="4"
+                    Background="{DynamicResource ControlBgBrush}"
                     BorderBrush="{DynamicResource LineBrush}" BorderThickness="1">
                 <StackPanel Orientation="Horizontal">
                     <Button Style="{StaticResource IconButton}" Command="{Binding PreviousYearCommand}" ToolTip="Previous year">
@@ -40,6 +42,7 @@
                     </Button>
                 </StackPanel>
             </Border>
+            </StackPanel>
         </Grid>
 
         <Grid Grid.Row="1" Margin="0,24,0,20">
@@ -51,13 +54,13 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Style="{StaticResource ElevatedCard}" Padding="20,18">
+            <Border Grid.Column="0" Style="{StaticResource ElevatedCard}" Padding="16,16">
                 <StackPanel Orientation="Horizontal">
-                    <Border Width="42" Height="42" CornerRadius="13" Background="{DynamicResource IncomeSoftBrush}">
+                    <Border Width="42" Height="42" CornerRadius="10" Background="{DynamicResource IncomeSoftBrush}">
                         <ctl:Icon Data="{DynamicResource IconArrowUp}" IconSize="19" Foreground="{DynamicResource IncomeStrongBrush}"
                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-                    <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                         <TextBlock Text="Total income" Style="{StaticResource Caption}"/>
                         <TextBlock Text="{Binding TotalIncomeText}" FontSize="18" FontWeight="SemiBold" Margin="0,2,0,0"
                                    Foreground="{DynamicResource IncomeTextBrush}"/>
@@ -65,13 +68,13 @@
                 </StackPanel>
             </Border>
 
-            <Border Grid.Column="2" Style="{StaticResource ElevatedCard}" Padding="20,18">
+            <Border Grid.Column="2" Style="{StaticResource ElevatedCard}" Padding="16,16">
                 <StackPanel Orientation="Horizontal">
-                    <Border Width="42" Height="42" CornerRadius="13" Background="{DynamicResource ExpenseSoftBrush}">
+                    <Border Width="42" Height="42" CornerRadius="10" Background="{DynamicResource ExpenseSoftBrush}">
                         <ctl:Icon Data="{DynamicResource IconArrowDown}" IconSize="19" Foreground="{DynamicResource ExpenseStrongBrush}"
                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-                    <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                         <TextBlock Text="Total expenses" Style="{StaticResource Caption}"/>
                         <TextBlock Text="{Binding TotalExpenseText}" FontSize="18" FontWeight="SemiBold" Margin="0,2,0,0"
                                    Foreground="{DynamicResource ExpenseTextBrush}"/>
@@ -79,13 +82,13 @@
                 </StackPanel>
             </Border>
 
-            <Border Grid.Column="4" Style="{StaticResource ElevatedCard}" Padding="20,18">
+            <Border Grid.Column="4" Style="{StaticResource ElevatedCard}" Padding="16,16">
                 <StackPanel Orientation="Horizontal">
-                    <Border Width="42" Height="42" CornerRadius="13" Background="{DynamicResource PrimarySoftBrush}">
-                        <ctl:Icon Data="{DynamicResource IconWallet}" IconSize="19" Foreground="{DynamicResource PrimaryBrush}"
+                    <Border Width="42" Height="42" CornerRadius="10" Background="{DynamicResource PrimarySoftBrush}">
+                        <ctl:Icon Data="{DynamicResource IconWallet}" IconSize="19" Foreground="{DynamicResource PrimaryTextBrush}"
                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-                    <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                         <TextBlock Text="Net" Style="{StaticResource Caption}"/>
                         <TextBlock Text="{Binding NetText}" FontSize="18" FontWeight="SemiBold" Margin="0,2,0,0">
                             <TextBlock.Style>
@@ -118,7 +121,7 @@
                     </StackPanel>
                 </Grid>
 
-                <ctl:LineChart MinHeight="260"
+                <ctl:LineChart Style="{StaticResource BlurChartWhenHidden}" MinHeight="260"
                                Income="{Binding Income}"
                                Expense="{Binding Expense}"
                                Labels="{Binding Labels}"

@@ -90,6 +90,20 @@ public sealed class TransactionRepository
         return Convert.ToInt64(command.ExecuteScalar());
     }
 
+    public void Restore(Transaction transaction)
+    {
+        using var connection = _database.CreateConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            INSERT INTO FinanceLogs (id, money, type, reason, date)
+            VALUES (@id, @money, @type, @reason, @date)
+            """;
+        AddParameters(command, transaction);
+        command.Parameters.AddWithValue("@id", transaction.Id);
+
+        command.ExecuteNonQuery();
+    }
+
     public void Update(Transaction transaction)
     {
         using var connection = _database.CreateConnection();

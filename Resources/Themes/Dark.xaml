@@ -1,0 +1,41 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="AppBgBrush" Color="#0B0E14"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#121722"/>
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#181E2B"/>
+    <SolidColorBrush x:Key="ControlBgBrush" Color="#1A2132"/>
+    <SolidColorBrush x:Key="LineBrush" Color="#252C3C"/>
+    <SolidColorBrush x:Key="ScrimBrush" Color="#B3000000"/>
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#E6E9F0"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#9AA4B5"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#667085"/>
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#6366F1"/>
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#A5B4FC"/>
+    <SolidColorBrush x:Key="PrimarySoftBrush" Color="#1C2044"/>
+
+    <SolidColorBrush x:Key="IncomeTextBrush" Color="#34D399"/>
+    <SolidColorBrush x:Key="IncomeSoftBrush" Color="#0F2B27"/>
+    <SolidColorBrush x:Key="ExpenseTextBrush" Color="#FB7185"/>
+    <SolidColorBrush x:Key="ExpenseSoftBrush" Color="#3A1A25"/>
+
+    <SolidColorBrush x:Key="TooltipBrush" Color="#232B3E"/>
+
+    <SolidColorBrush x:Key="HoverOverlayBrush" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="PressOverlayBrush" Color="#22FFFFFF"/>
+
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#2F374A"/>
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#414B63"/>
+    <SolidColorBrush x:Key="ScrollThumbDragBrush" Color="#5B667F"/>
+
+    <LinearGradientBrush x:Key="HeroGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#3F37C9" Offset="0"/>
+        <GradientStop Color="#6D28D9" Offset="1"/>
+    </LinearGradientBrush>
+
+    <DropShadowEffect x:Key="CardShadow" BlurRadius="28" ShadowDepth="6" Direction="270"
+                      Color="#000000" Opacity="0.45"/>
+
+</ResourceDictionary>

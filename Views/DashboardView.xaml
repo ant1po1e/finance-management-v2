@@ -38,14 +38,33 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <Border Grid.Row="0" CornerRadius="20" Padding="28,24"
+                <Border Grid.Row="0" CornerRadius="14" Padding="24,22"
                         Background="{DynamicResource HeroGradientBrush}"
                         Effect="{DynamicResource CardShadow}">
                     <StackPanel>
                         <TextBlock Text="Current balance" Foreground="#CCFFFFFF" FontSize="13.5" FontWeight="Medium"/>
-                        <TextBlock Text="{Binding BalanceText}" Foreground="White"
-                                   FontFamily="{DynamicResource DisplayFont}"
-                                   FontSize="36" FontWeight="SemiBold" Margin="0,4,0,20"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,20">
+                            <TextBlock Text="{Binding BalanceText}" Foreground="White"
+                                       FontFamily="{DynamicResource DisplayFont}"
+                                       FontSize="36" FontWeight="SemiBold" VerticalAlignment="Center"/>
+
+                            <Button Style="{StaticResource IconButton}" Foreground="White" Width="36" Height="36"
+                                    Margin="12,4,0,0" VerticalAlignment="Center"
+                                    Command="{Binding Privacy.ToggleCommand}" ToolTip="Show or hide amounts">
+                                <ctl:Icon IconSize="20">
+                                    <ctl:Icon.Style>
+                                        <Style TargetType="ctl:Icon">
+                                            <Setter Property="Data" Value="{DynamicResource IconEye}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Privacy.IsHidden}" Value="True">
+                                                    <Setter Property="Data" Value="{DynamicResource IconEyeOff}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ctl:Icon.Style>
+                                </ctl:Icon>
+                            </Button>
+                        </StackPanel>
 
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -54,13 +73,13 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" CornerRadius="14" Padding="14,12" Background="#26FFFFFF">
+                            <Border Grid.Column="0" CornerRadius="10" Padding="12,10" Background="#26FFFFFF">
                                 <StackPanel Orientation="Horizontal">
-                                    <Border Width="36" Height="36" CornerRadius="11" Background="#33FFFFFF">
+                                    <Border Width="36" Height="36" CornerRadius="8" Background="#33FFFFFF">
                                         <ctl:Icon Data="{DynamicResource IconArrowUp}" IconSize="18" Foreground="White"
                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
-                                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
                                         <TextBlock Text="Total income" Foreground="#CCFFFFFF" FontSize="12"/>
                                         <TextBlock Text="{Binding IncomeText}" Foreground="White"
                                                    FontWeight="SemiBold" FontSize="15" Margin="0,1,0,0"/>
@@ -68,13 +87,13 @@
                                 </StackPanel>
                             </Border>
 
-                            <Border Grid.Column="2" CornerRadius="14" Padding="14,12" Background="#26FFFFFF">
+                            <Border Grid.Column="2" CornerRadius="10" Padding="12,10" Background="#26FFFFFF">
                                 <StackPanel Orientation="Horizontal">
-                                    <Border Width="36" Height="36" CornerRadius="11" Background="#33FFFFFF">
+                                    <Border Width="36" Height="36" CornerRadius="8" Background="#33FFFFFF">
                                         <ctl:Icon Data="{DynamicResource IconArrowDown}" IconSize="18" Foreground="White"
                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
-                                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
                                         <TextBlock Text="Total expenses" Foreground="#CCFFFFFF" FontSize="12"/>
                                         <TextBlock Text="{Binding ExpenseText}" Foreground="White"
                                                    FontWeight="SemiBold" FontSize="15" Margin="0,1,0,0"/>

@@ -19,4 +19,13 @@
     <Geometry x:Key="IconWallet">M4,7 H18 A2,2 0 0 1 20,9 V18 A2,2 0 0 1 18,20 H6 A2,2 0 0 1 4,18 Z M4,7 V6 A2,2 0 0 1 6,4 H16 M15.5,13.5 H15.51</Geometry>
     <Geometry x:Key="IconInbox">M4,13 L6.5,5 H17.5 L20,13 V19 H4 Z M4,13 H9 L10,15.5 H14 L15,13 H20</Geometry>
 
+    <Geometry x:Key="IconLock">M6,11 H18 V20 H6 Z M8.5,11 V8 A3.5,3.5 0 0 1 15.5,8 V11 M12,15 V16.5</Geometry>
+    <Geometry x:Key="IconSettings">M4,7 H13 M17,7 H20 M4,17 H7 M11,17 H20 M15,4 V10 M9,14 V20</Geometry>
+    <Geometry x:Key="IconUpload">M12,20 V9 M7,14 L12,9 L17,14 M4,5 H20</Geometry>
+    <Geometry x:Key="IconBackspace">M21,5 H9 L3,12 L9,19 H21 Z M13,9.5 L17,14.5 M17,9.5 L13,14.5</Geometry>
+    <Geometry x:Key="IconCalendar">M5,6 H19 V20 H5 Z M5,10 H19 M9,4 V7 M15,4 V7</Geometry>
+
+    <Geometry x:Key="IconEye">M2,12 C4.5,7.5 8,5.5 12,5.5 C16,5.5 19.5,7.5 22,12 C19.5,16.5 16,18.5 12,18.5 C8,18.5 4.5,16.5 2,12 Z M12,9 A3,3 0 1 0 12,15 A3,3 0 1 0 12,9</Geometry>
+    <Geometry x:Key="IconEyeOff">M2,12 C4.5,7.5 8,5.5 12,5.5 C16,5.5 19.5,7.5 22,12 C19.5,16.5 16,18.5 12,18.5 C8,18.5 4.5,16.5 2,12 Z M12,9 A3,3 0 1 0 12,15 A3,3 0 1 0 12,9 M4,4 L20,20</Geometry>
+
 </ResourceDictionary>

@@ -10,19 +10,29 @@ public sealed class DashboardViewModel : PageViewModel
 {
     private readonly TransactionRepository _repository;
     private readonly ToastService _toast;
+    private readonly PrivacyService _privacy;
 
-    private string _balanceText = "Rp 0";
-    private string _incomeText = "Rp 0";
-    private string _expenseText = "Rp 0";
+    private const string Mask = "Rp ••••••";
+
+    private long _balance;
+    private long _income;
+    private long _expense;
     private string _amountText = "";
     private string _reason = "";
     private string? _error;
     private IReadOnlyList<TransactionItem> _recent = Array.Empty<TransactionItem>();
 
-    public DashboardViewModel(TransactionRepository repository, ToastService toast, Action<AppPage> navigate)
+    public DashboardViewModel(TransactionRepository repository, ToastService toast, PrivacyService privacy,
+        Action<AppPage> navigate)
     {
         _repository = repository;
         _toast = toast;
+        _privacy = privacy;
+        _privacy.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(PrivacyService.IsHidden))
+                NotifyAmounts();
+        };
 
         AddIncomeCommand = new RelayCommand(() => Add(TransactionType.Income));
         AddExpenseCommand = new RelayCommand(() => Add(TransactionType.Expense));
@@ -31,9 +41,11 @@ public sealed class DashboardViewModel : PageViewModel
 
     public string TodayText => Formatters.LongDate(DateTime.Now);
 
-    public string BalanceText { get => _balanceText; private set => Set(ref _balanceText, value); }
-    public string IncomeText { get => _incomeText; private set => Set(ref _incomeText, value); }
-    public string ExpenseText { get => _expenseText; private set => Set(ref _expenseText, value); }
+    public string BalanceText => Display(_balance);
+    public string IncomeText => Display(_income);
+    public string ExpenseText => Display(_expense);
+
+    public PrivacyService Privacy => _privacy;
 
     public string AmountText
     {
@@ -75,12 +87,22 @@ public sealed class DashboardViewModel : PageViewModel
     {
         var summary = _repository.GetSummary();
 
-        BalanceText = Formatters.Rupiah(summary.Balance);
-        IncomeText = Formatters.Rupiah(summary.Income);
-        ExpenseText = Formatters.Rupiah(summary.Expense);
+        _balance = summary.Balance;
+        _income = summary.Income;
+        _expense = summary.Expense;
+        NotifyAmounts();
 
         Recent = _repository.GetRecent(6).Select(t => new TransactionItem(t)).ToList();
         OnPropertyChanged(nameof(TodayText));
+    }
+
+    private string Display(long value) => _privacy.IsHidden ? Mask : Formatters.Rupiah(value);
+
+    private void NotifyAmounts()
+    {
+        OnPropertyChanged(nameof(BalanceText));
+        OnPropertyChanged(nameof(IncomeText));
+        OnPropertyChanged(nameof(ExpenseText));
     }
 
     private void Add(TransactionType type)

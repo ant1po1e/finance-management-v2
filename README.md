@@ -9,19 +9,27 @@ Requires Visual Studio 2022 (".NET desktop development" workload) or the .NET 8 
 
 Publish: `dotnet publish -c Release -r win-x64 --self-contained false`
 
-## Database
-Uses the same `FinanceLogs` table schema as the old app. Copy your existing `FinanceManagement.db`
-next to the .exe (or into `bin/Debug/net8.0-windows/`) and the data is picked up immediately.
-The file location is set in `Data/Database.cs`.
+## Features
+- Overview: balance, income/expense totals, quick entry, recent transactions
+- Transactions: search, type filter, period chips (4-month terms with year picker, or a custom date range), edit, delete with Undo, Excel export
+- Charts: monthly income vs expenses with a year picker
+- Settings: light/dark theme, 6-digit PIN lock, backup and restore
+
+## Files stored next to the .exe
+    FinanceManagement.db   all transactions (same schema as the old WinForms app)
+    settings.json          theme and PIN (stored as a salted PBKDF2 hash, never in plain text)
+
+The PIN is an app-level lock. It does not encrypt the database file.
 
 ## Structure
     Models/       Transaction, FinanceSummary
     Data/         Database (connection + schema), TransactionRepository (all SQL)
-    Services/     DialogService (overlay), ToastService, FileDialogService, ExcelExportService
-    ViewModels/   Dashboard, Logs, Graph, Main (navigation), dialogs
+    Services/     Dialog, Toast (with action), FileDialog, ExcelExport, Settings, Theme, Security, Backup
+    ViewModels/   Dashboard, Logs, Graph, Settings, Main (navigation), Lock, PIN dialog, dialogs
     Views/        MainWindow + pages + dialogs (XAML)
-    Controls/     Icon, LineChart (custom chart), InputAssist (Rp prefix, placeholder, thousands format)
-    Resources/    Theme (colors), Icons, Styles, DataTemplates
+    Controls/     Icon, LineChart, InputAssist, PinPad, DateField
+    Resources/    Theme (shared), Themes/Light + Dark (palette), Icons, Styles, DataTemplates
 
 ## Customizing the look
-All colors live in `Resources/Theme.xaml`; change `PrimaryBrush` to switch the accent color.
+Shared tokens live in `Resources/Theme.xaml`. Colors per theme live in `Resources/Themes/Light.xaml`
+and `Dark.xaml`; both files must define the same keys.
