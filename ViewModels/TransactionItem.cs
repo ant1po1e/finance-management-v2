@@ -15,6 +15,10 @@ public sealed class TransactionItem
 
     public string Title => string.IsNullOrWhiteSpace(Model.Reason) ? TypeText : Model.Reason!;
 
+    public string? Category => Model.Category;
+
+    public bool HasCategory => !string.IsNullOrWhiteSpace(Model.Category);
+
     public string AmountText => (IsExpense ? "-" : "+") + Formatters.Rupiah(Model.Amount);
 
     public string DateText => Formatters.Date(Model.Date);

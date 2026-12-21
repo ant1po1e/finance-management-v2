@@ -14,42 +14,65 @@
     </UserControl.Triggers>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-        <StackPanel Margin="36,28,36,28" MaxWidth="820" HorizontalAlignment="Left">
+        <StackPanel Margin="{StaticResource PagePadding}" MaxWidth="900" HorizontalAlignment="Stretch">
 
             <TextBlock Text="Settings" Style="{StaticResource PageTitle}"/>
             <TextBlock Text="Appearance, security, and your data" Style="{StaticResource PageSubtitle}"
-                       Margin="0,4,0,24"/>
+                       Margin="0,4,0,22"/>
 
-            <Border Style="{StaticResource ElevatedCard}" Padding="26,22">
+            <Border Style="{StaticResource ElevatedCard}" Padding="24,20">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <StackPanel VerticalAlignment="Center">
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
                         <TextBlock Text="Theme" Style="{StaticResource SectionTitle}"/>
                         <TextBlock Text="Choose how the app looks. Your choice is remembered."
-                                   Style="{StaticResource Caption}" Margin="0,4,0,0"/>
+                                   Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                        <RadioButton Style="{StaticResource ChipRadio}" Content="Light" MinWidth="84"
+                        <RadioButton Style="{StaticResource ChipRadio}" Content="Light" MinWidth="82"
                                      IsChecked="{Binding Theme, Converter={StaticResource EnumBool}, ConverterParameter=Light}"/>
-                        <RadioButton Style="{StaticResource ChipRadio}" Content="Dark" MinWidth="84" Margin="0"
+                        <RadioButton Style="{StaticResource ChipRadio}" Content="Dark" MinWidth="82" Margin="0"
                                      IsChecked="{Binding Theme, Converter={StaticResource EnumBool}, ConverterParameter=Dark}"/>
                     </StackPanel>
                 </Grid>
             </Border>
 
-            <Border Style="{StaticResource ElevatedCard}" Padding="26,22" Margin="0,18,0,0">
+            <Border Style="{StaticResource ElevatedCard}" Padding="24,20" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="Monthly budget" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="Set a monthly expense limit to track progress on the Overview page."
+                               Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,4,0,14"/>
+
+                    <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBox Style="{StaticResource ModernTextBox}" Width="220" MinHeight="40"
+                                 Margin="0,0,10,4"
+                                 ctl:InputAssist.Prefix="Rp"
+                                 ctl:InputAssist.Placeholder="0"
+                                 ctl:InputAssist.Thousands="True"
+                                 FontWeight="SemiBold" MaxLength="19"
+                                 Text="{Binding MonthlyBudgetText, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Button Content="Save" Style="{StaticResource PrimaryButton}" MinHeight="40"
+                                Command="{Binding SaveBudgetCommand}" Margin="0,0,8,4"/>
+                        <Button Content="Clear" Style="{StaticResource SecondaryButton}" MinHeight="40"
+                                Command="{Binding ClearBudgetCommand}" Margin="0,0,0,4"
+                                Visibility="{Binding HasBudget, Converter={StaticResource BoolToVisibility}}"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource ElevatedCard}" Padding="24,20" Margin="0,16,0,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
                         <TextBlock Text="PIN lock" Style="{StaticResource SectionTitle}"/>
                         <TextBlock Text="{Binding PinStatusText}" Style="{StaticResource Caption}"
                                    TextWrapping="Wrap" Margin="0,4,0,0"/>
@@ -57,26 +80,26 @@
 
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                         <Button Content="Set PIN" Style="{StaticResource PrimaryButton}"
-                                Command="{Binding SetPinCommand}" MinWidth="110"
+                                Command="{Binding SetPinCommand}" MinWidth="108" MinHeight="40"
                                 Visibility="{Binding HasPin, Converter={StaticResource InverseBoolToVisibility}}"/>
 
                         <StackPanel Orientation="Horizontal"
                                     Visibility="{Binding HasPin, Converter={StaticResource BoolToVisibility}}">
                             <Button Content="Change PIN" Style="{StaticResource SecondaryButton}"
-                                    Command="{Binding ChangePinCommand}" MinWidth="110"/>
+                                    Command="{Binding ChangePinCommand}" MinWidth="108" MinHeight="40"/>
                             <Button Content="Remove" Style="{StaticResource SecondaryButton}"
-                                    Command="{Binding RemovePinCommand}" Margin="10,0,0,0"
+                                    Command="{Binding RemovePinCommand}" Margin="8,0,0,0" MinHeight="40"
                                     Foreground="{DynamicResource ExpenseTextBrush}"/>
                         </StackPanel>
                     </StackPanel>
                 </Grid>
             </Border>
 
-            <Border Style="{StaticResource ElevatedCard}" Padding="26,22" Margin="0,18,0,0">
+            <Border Style="{StaticResource ElevatedCard}" Padding="24,20" Margin="0,16,0,0">
                 <StackPanel>
                     <TextBlock Text="Data" Style="{StaticResource SectionTitle}"/>
                     <TextBlock Text="Everything is stored in a single file on this device."
-                               Style="{StaticResource Caption}" Margin="0,4,0,18"/>
+                               Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,4,0,16"/>
 
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -84,22 +107,22 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
                             <TextBlock Text="Back up data" FontWeight="SemiBold"/>
                             <TextBlock Text="Save a copy of all your transactions to a file."
-                                       Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                       Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,2,0,0"/>
                         </StackPanel>
 
                         <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Command="{Binding BackupCommand}"
-                                MinWidth="140">
+                                MinWidth="132" MinHeight="40">
                             <StackPanel Orientation="Horizontal">
-                                <ctl:Icon Data="{DynamicResource IconDownload}" IconSize="18"/>
+                                <ctl:Icon Data="{DynamicResource IconDownload}" IconSize="17"/>
                                 <TextBlock Text="Back up" Margin="8,0,0,0"/>
                             </StackPanel>
                         </Button>
                     </Grid>
 
-                    <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,18"/>
+                    <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,16"/>
 
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -107,26 +130,30 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
                             <TextBlock Text="Restore from backup" FontWeight="SemiBold"/>
                             <TextBlock Text="Replace current data with a backup file. A safety copy is made first."
                                        Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,2,0,0"/>
                         </StackPanel>
 
                         <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Command="{Binding RestoreCommand}"
-                                MinWidth="140">
+                                MinWidth="132" MinHeight="40">
                             <StackPanel Orientation="Horizontal">
-                                <ctl:Icon Data="{DynamicResource IconUpload}" IconSize="18"/>
+                                <ctl:Icon Data="{DynamicResource IconUpload}" IconSize="17"/>
                                 <TextBlock Text="Restore" Margin="8,0,0,0"/>
                             </StackPanel>
                         </Button>
                     </Grid>
 
-                    <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,18,0,14"/>
+                    <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,16,0,14"/>
 
-                    <TextBlock Text="Database file" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
-                    <TextBlock Text="{Binding DatabasePath}" Style="{StaticResource Caption}" TextWrapping="Wrap"
-                               ToolTip="{Binding DatabasePath}"/>
+                    <TextBlock Text="Database file" Style="{StaticResource FieldLabel}" Margin="0,0,0,6"/>
+                    <Border Background="{DynamicResource SurfaceAltBrush}"
+                            BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
+                            CornerRadius="8" Padding="12,9">
+                        <TextBlock Text="{Binding DatabasePath}" Style="{StaticResource Caption}" TextWrapping="Wrap"
+                                   ToolTip="{Binding DatabasePath}"/>
+                    </Border>
                 </StackPanel>
             </Border>
         </StackPanel>

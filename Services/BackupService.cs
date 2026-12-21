@@ -47,6 +47,8 @@ public sealed class BackupService
 
         source.BackupDatabase(destination);
 
+        _database.Initialize();
+
         return safetyCopy;
     }
 

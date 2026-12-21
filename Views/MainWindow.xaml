@@ -4,7 +4,7 @@
         xmlns:ctl="clr-namespace:TabunganCeritanya.Controls"
         xmlns:views="clr-namespace:TabunganCeritanya.Views"
         Title="Tabungan Ceritanya"
-        Width="1180" Height="760" MinWidth="1100" MinHeight="740"
+        Width="1180" Height="760" MinWidth="920" MinHeight="640"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource AppBgBrush}"
         FontFamily="{DynamicResource AppFont}" FontSize="14"
@@ -29,31 +29,36 @@
             </Grid.Style>
 
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="248"/>
+                <ColumnDefinition Width="236"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
             <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}"
                     BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0">
-                <DockPanel Margin="18,26,18,20" LastChildFill="True">
+                <DockPanel Margin="16,24,16,18" LastChildFill="True">
 
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,0,0,34">
-                        <Border Width="42" Height="42" CornerRadius="10"
+                    <Grid DockPanel.Dock="Top" Margin="6,0,4,28">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="40" Height="40" CornerRadius="10"
                                 Background="{DynamicResource LogoGradientBrush}">
-                            <ctl:Icon Data="{DynamicResource IconWallet}" IconSize="22" Foreground="White"
+                            <ctl:Icon Data="{DynamicResource IconWallet}" IconSize="21" Foreground="White"
                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
-                        <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="Tabungan Ceritanya" FontSize="15" FontWeight="SemiBold"
+                        <StackPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Tabungan Ceritanya" FontSize="14.5" FontWeight="SemiBold"
+                                       TextTrimming="CharacterEllipsis"
                                        Foreground="{DynamicResource TextPrimaryBrush}"/>
                             <TextBlock Text="Personal finance tracker" Style="{StaticResource Caption}"
-                                       FontSize="11.5" Margin="0,1,0,0"/>
+                                       FontSize="11.5" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
-                    </StackPanel>
+                    </Grid>
 
-                    <StackPanel DockPanel.Dock="Bottom">
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
                         <Button Style="{StaticResource SecondaryButton}" Command="{Binding LockCommand}"
-                                MinHeight="42" Margin="0,0,0,16"
+                                MinHeight="40" Margin="0,0,0,14"
                                 Visibility="{Binding Security.HasPin, Converter={StaticResource BoolToVisibility}}">
                             <StackPanel Orientation="Horizontal">
                                 <ctl:Icon Data="{DynamicResource IconLock}" IconSize="17"/>
@@ -63,31 +68,54 @@
 
                         <TextBlock Style="{StaticResource Caption}" FontSize="11.5"
                                    Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"
-                                   Margin="8,0,0,0"
+                                   Margin="6,0,4,0"
                                    Text="Version 3.1 · Data is stored on this device"/>
                     </StackPanel>
 
-                    <StackPanel>
-                        <TextBlock Text="MENU" FontSize="11" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextMutedBrush}" Margin="14,0,0,10"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <TextBlock Text="MENU" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextMutedBrush}" Margin="12,0,0,10"/>
 
-                        <RadioButton Style="{StaticResource NavButton}" Content="Overview"
-                                     Tag="{DynamicResource IconHome}"
-                                     IsChecked="{Binding SelectedPage, Converter={StaticResource EnumBool}, ConverterParameter=Dashboard}"/>
-                        <RadioButton Style="{StaticResource NavButton}" Content="Transactions"
-                                     Tag="{DynamicResource IconList}"
-                                     IsChecked="{Binding SelectedPage, Converter={StaticResource EnumBool}, ConverterParameter=Logs}"/>
-                        <RadioButton Style="{StaticResource NavButton}" Content="Charts"
-                                     Tag="{DynamicResource IconChart}"
-                                     IsChecked="{Binding SelectedPage, Converter={StaticResource EnumBool}, ConverterParameter=Graph}"/>
-                        <RadioButton Style="{StaticResource NavButton}" Content="Settings"
-                                     Tag="{DynamicResource IconSettings}"
-                                     IsChecked="{Binding SelectedPage, Converter={StaticResource EnumBool}, ConverterParameter=Settings}"/>
-                    </StackPanel>
+                            <RadioButton Style="{StaticResource NavButton}" Content="Overview"
+                                         Tag="{DynamicResource IconHome}"
+                                         IsChecked="{Binding SelectedPage, Converter={StaticResource EnumBool}, ConverterParameter=Dashboard}"/>
+                            <RadioButton Style="{StaticResource NavButton}" Content="Transactions"
+                                         Tag="{DynamicResource IconList}"
+                                         IsChecked="{Binding SelectedPage, Converter={StaticResource EnumBool}, ConverterParameter=Logs}"/>
+                            <RadioButton Style="{StaticResource NavButton}"
+                                         Tag="{DynamicResource IconRepeat}"
+                                         IsChecked="{Binding SelectedPage, Converter={StaticResource EnumBool}, ConverterParameter=Subscriptions}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Subscriptions" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <Border Grid.Column="1" CornerRadius="9" MinWidth="20" Height="20" Padding="6,0" Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Background="{DynamicResource ExpenseStrongBrush}"
+                                            Visibility="{Binding HasDueSubscriptions, Converter={StaticResource BoolToVisibility}}">
+                                        <TextBlock Text="{Binding DueSubscriptionCount}" Foreground="White"
+                                                   FontSize="11" FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+                            </RadioButton>
+                            <RadioButton Style="{StaticResource NavButton}" Content="Charts"
+                                         Tag="{DynamicResource IconChart}"
+                                         IsChecked="{Binding SelectedPage, Converter={StaticResource EnumBool}, ConverterParameter=Graph}"/>
+                            <RadioButton Style="{StaticResource NavButton}" Content="Settings"
+                                         Tag="{DynamicResource IconSettings}"
+                                         IsChecked="{Binding SelectedPage, Converter={StaticResource EnumBool}, ConverterParameter=Settings}"/>
+                        </StackPanel>
+                    </ScrollViewer>
                 </DockPanel>
             </Border>
 
-            <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" Focusable="False"/>
+            <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" Focusable="False"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
         </Grid>
 
         <Grid Background="{DynamicResource ScrimBrush}">
@@ -111,12 +139,14 @@
             </Grid.Style>
 
             <ContentControl Content="{Binding Dialogs.Current}" Focusable="False"
-                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Margin="24"/>
         </Grid>
 
-        <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,32"
-                Padding="16,10" CornerRadius="10"
-                Background="{DynamicResource TooltipBrush}">
+        <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="24,0,24,28"
+                MaxWidth="520" Padding="16,10" CornerRadius="10"
+                Background="{DynamicResource TooltipBrush}"
+                Effect="{DynamicResource CardShadow}">
             <Border.RenderTransform>
                 <TranslateTransform Y="12"/>
             </Border.RenderTransform>
@@ -150,18 +180,24 @@
                 </Style>
             </Border.Style>
 
-            <StackPanel Orientation="Horizontal">
-                <Border Width="22" Height="22" CornerRadius="11" VerticalAlignment="Center"
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Width="22" Height="22" CornerRadius="11" VerticalAlignment="Center"
                         Background="{DynamicResource IncomeStrongBrush}">
                     <ctl:Icon Data="{DynamicResource IconCheck}" IconSize="14" StrokeThickness="3"
                               Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
-                <TextBlock Text="{Binding Toast.Message}" Margin="12,0,2,0" VerticalAlignment="Center"
-                           Foreground="White" FontWeight="Medium"/>
-                <Button Content="{Binding Toast.ActionText}" Command="{Binding Toast.ActionCommand}"
+                <TextBlock Grid.Column="1" Text="{Binding Toast.Message}" Margin="12,0,2,0" VerticalAlignment="Center"
+                           Foreground="White" FontWeight="Medium" TextWrapping="Wrap"/>
+                <Button Grid.Column="2" Content="{Binding Toast.ActionText}" Command="{Binding Toast.ActionCommand}"
                         Style="{StaticResource LinkButton}" Foreground="#A5B4FC" Margin="10,0,-6,0"
+                        VerticalAlignment="Center"
                         Visibility="{Binding Toast.HasAction, Converter={StaticResource BoolToVisibility}}"/>
-            </StackPanel>
+            </Grid>
         </Border>
 
         <Grid Visibility="{Binding Lock.IsLocked, Converter={StaticResource BoolToVisibility}}">

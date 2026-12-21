@@ -26,6 +26,7 @@ public enum TypeFilter
 public sealed class LogsViewModel : PageViewModel
 {
     private readonly TransactionRepository _repository;
+    private readonly SubscriptionRepository _subscriptions;
     private readonly DialogService _dialogs;
     private readonly ToastService _toast;
     private readonly FileDialogService _files;
@@ -40,6 +41,7 @@ public sealed class LogsViewModel : PageViewModel
     private string _searchText = "";
     private TermFilter _selectedTerm;
     private TypeFilter _selectedType = TypeFilter.All;
+    private string _selectedCategory = TransactionCategories.AllFilter;
     private int _year = DateTime.Now.Year;
     private DateTime? _fromDate;
     private DateTime? _toDate;
@@ -47,10 +49,12 @@ public sealed class LogsViewModel : PageViewModel
     private string _incomeText = "";
     private string _expenseText = "";
 
-    public LogsViewModel(TransactionRepository repository, DialogService dialogs, ToastService toast,
-        FileDialogService files, ExcelExportService exporter, PrivacyService privacy, Action dataChanged)
+    public LogsViewModel(TransactionRepository repository, SubscriptionRepository subscriptions,
+        DialogService dialogs, ToastService toast, FileDialogService files, ExcelExportService exporter,
+        PrivacyService privacy, Action dataChanged)
     {
         _repository = repository;
+        _subscriptions = subscriptions;
         _dialogs = dialogs;
         _toast = toast;
         _files = files;
@@ -111,6 +115,17 @@ public sealed class LogsViewModel : PageViewModel
         set
         {
             if (Set(ref _selectedType, value)) ApplyFilter();
+        }
+    }
+
+    public string[] CategoryOptions => TransactionCategories.FilterOptions;
+
+    public string SelectedCategory
+    {
+        get => _selectedCategory;
+        set
+        {
+            if (Set(ref _selectedCategory, value)) ApplyFilter();
         }
     }
 
@@ -228,6 +243,11 @@ public sealed class LogsViewModel : PageViewModel
             query = query.Where(t => t.Type == type);
         }
 
+        if (!string.IsNullOrEmpty(SelectedCategory) && SelectedCategory != TransactionCategories.AllFilter)
+        {
+            query = query.Where(t => string.Equals(t.Category, SelectedCategory, StringComparison.OrdinalIgnoreCase));
+        }
+
         string keyword = SearchText.Trim();
         if (keyword.Length > 0)
             query = query.Where(t => Matches(t, keyword));
@@ -252,6 +272,9 @@ public sealed class LogsViewModel : PageViewModel
         const StringComparison cmp = StringComparison.CurrentCultureIgnoreCase;
 
         if (t.Reason?.Contains(keyword, cmp) == true)
+            return true;
+
+        if (t.Category?.Contains(keyword, cmp) == true)
             return true;
 
         if (keyword.Length >= 3)
@@ -319,7 +342,7 @@ public sealed class LogsViewModel : PageViewModel
 
         try
         {
-            _exporter.Export(_filtered, path);
+            _exporter.Export(_filtered, path, _subscriptions.GetAll(), _repository.GetTotalsBySubscription());
             _toast.Show("Exported to Excel successfully");
         }
         catch (IOException ex)

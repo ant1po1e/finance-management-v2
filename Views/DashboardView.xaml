@@ -13,185 +13,355 @@
         </EventTrigger>
     </UserControl.Triggers>
 
-    <Grid Margin="36,28,36,28">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="28,24,28,24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Margin="0,0,0,22">
-            <TextBlock Text="Overview" Style="{StaticResource PageTitle}"/>
-            <TextBlock Text="{Binding TodayText}" Style="{StaticResource PageSubtitle}"/>
-        </StackPanel>
+            <StackPanel Grid.Row="0" Margin="0,0,0,22">
+                <TextBlock Text="Overview" Style="{StaticResource PageTitle}"/>
+                <TextBlock Text="{Binding TodayText}" Style="{StaticResource PageSubtitle}"/>
+            </StackPanel>
 
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="3*"/>
-                <ColumnDefinition Width="24"/>
-                <ColumnDefinition Width="2*" MinWidth="320"/>
-            </Grid.ColumnDefinitions>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.35*" MinWidth="316"/>
+                    <ColumnDefinition Width="18"/>
+                    <ColumnDefinition Width="*" MinWidth="240"/>
+                </Grid.ColumnDefinitions>
 
-            <Grid Grid.Column="0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="18"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="18"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
 
-                <Border Grid.Row="0" CornerRadius="14" Padding="24,22"
-                        Background="{DynamicResource HeroGradientBrush}"
-                        Effect="{DynamicResource CardShadow}">
-                    <StackPanel>
-                        <TextBlock Text="Current balance" Foreground="#CCFFFFFF" FontSize="13.5" FontWeight="Medium"/>
-                        <StackPanel Orientation="Horizontal" Margin="0,4,0,20">
-                            <TextBlock Text="{Binding BalanceText}" Foreground="White"
-                                       FontFamily="{DynamicResource DisplayFont}"
-                                       FontSize="36" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Border Grid.Row="0" CornerRadius="14" Padding="22,20"
+                            Background="{DynamicResource HeroGradientBrush}"
+                            Effect="{DynamicResource CardShadow}">
+                        <StackPanel>
+                            <TextBlock Text="Current balance" Foreground="#CCFFFFFF" FontSize="13.5" FontWeight="Medium"/>
+                            <Grid Margin="0,4,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
 
-                            <Button Style="{StaticResource IconButton}" Foreground="White" Width="36" Height="36"
-                                    Margin="12,4,0,0" VerticalAlignment="Center"
-                                    Command="{Binding Privacy.ToggleCommand}" ToolTip="Show or hide amounts">
-                                <ctl:Icon IconSize="20">
-                                    <ctl:Icon.Style>
-                                        <Style TargetType="ctl:Icon">
-                                            <Setter Property="Data" Value="{DynamicResource IconEye}"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Privacy.IsHidden}" Value="True">
-                                                    <Setter Property="Data" Value="{DynamicResource IconEyeOff}"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </ctl:Icon.Style>
-                                </ctl:Icon>
-                            </Button>
+                                <Viewbox Grid.Column="0" StretchDirection="DownOnly" Stretch="Uniform"
+                                         HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding BalanceText}" Foreground="White"
+                                               FontFamily="{DynamicResource DisplayFont}"
+                                               FontSize="36" FontWeight="SemiBold"/>
+                                </Viewbox>
+
+                                <Button Grid.Column="1" Style="{StaticResource IconButton}" Foreground="White" Width="36" Height="36"
+                                        Margin="12,2,0,0" VerticalAlignment="Center"
+                                        Command="{Binding Privacy.ToggleCommand}" ToolTip="Show or hide amounts">
+                                    <ctl:Icon IconSize="20">
+                                        <ctl:Icon.Style>
+                                            <Style TargetType="ctl:Icon">
+                                                <Setter Property="Data" Value="{DynamicResource IconEye}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Privacy.IsHidden}" Value="True">
+                                                        <Setter Property="Data" Value="{DynamicResource IconEyeOff}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ctl:Icon.Style>
+                                    </ctl:Icon>
+                                </Button>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" CornerRadius="10" Padding="12,10" Background="#26FFFFFF">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" Width="34" Height="34" CornerRadius="8" Background="#33FFFFFF"
+                                                VerticalAlignment="Center">
+                                            <ctl:Icon Data="{DynamicResource IconArrowUp}" IconSize="17" Foreground="White"
+                                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="Total income" Foreground="#CCFFFFFF" FontSize="12"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding IncomeText}" Foreground="White"
+                                                       FontWeight="SemiBold" FontSize="14.5" Margin="0,1,0,0"
+                                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding IncomeText}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <Border Grid.Column="2" CornerRadius="10" Padding="12,10" Background="#26FFFFFF">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" Width="34" Height="34" CornerRadius="8" Background="#33FFFFFF"
+                                                VerticalAlignment="Center">
+                                            <ctl:Icon Data="{DynamicResource IconArrowDown}" IconSize="17" Foreground="White"
+                                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="Total expenses" Foreground="#CCFFFFFF" FontSize="12"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding ExpenseText}" Foreground="White"
+                                                       FontWeight="SemiBold" FontSize="14.5" Margin="0,1,0,0"
+                                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding ExpenseText}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+
+                            <Border CornerRadius="10" Padding="12,10" Margin="0,12,0,0" Background="#22FFFFFF"
+                                    Visibility="{Binding HasBudget, Converter={StaticResource BoolToVisibility}}">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Monthly budget" Foreground="#E6FFFFFF"
+                                                   FontSize="12" FontWeight="SemiBold" Margin="0,0,10,0"/>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding BudgetAmountText}" Foreground="White" FontSize="12" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding BudgetPercentText}" Foreground="#CCFFFFFF" FontSize="12" Margin="8,0,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding BudgetPercent, Mode=OneWay}"
+                                                 Height="7" Margin="0,7,0,6" BorderThickness="0" Background="#38FFFFFF">
+                                        <ProgressBar.Style>
+                                            <Style TargetType="ProgressBar" BasedOn="{StaticResource {x:Type ProgressBar}}">
+                                                <Setter Property="Foreground" Value="#34D399"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsBudgetWarning}" Value="True">
+                                                        <Setter Property="Foreground" Value="#FBBF24"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsBudgetOver}" Value="True">
+                                                        <Setter Property="Foreground" Value="#FB7185"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ProgressBar.Style>
+                                    </ProgressBar>
+
+                                    <TextBlock Text="{Binding BudgetSubText}" Foreground="#CCFFFFFF" FontSize="11.5"
+                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding BudgetSubText}"/>
+                                </StackPanel>
+                            </Border>
                         </StackPanel>
+                    </Border>
 
+                    <Border Grid.Row="2" Style="{StaticResource ElevatedCard}" Padding="22,20">
                         <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="14"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
 
-                            <Border Grid.Column="0" CornerRadius="10" Padding="12,10" Background="#26FFFFFF">
-                                <StackPanel Orientation="Horizontal">
-                                    <Border Width="36" Height="36" CornerRadius="8" Background="#33FFFFFF">
-                                        <ctl:Icon Data="{DynamicResource IconArrowUp}" IconSize="18" Foreground="White"
-                                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                                        <TextBlock Text="Total income" Foreground="#CCFFFFFF" FontSize="12"/>
-                                        <TextBlock Text="{Binding IncomeText}" Foreground="White"
-                                                   FontWeight="SemiBold" FontSize="15" Margin="0,1,0,0"/>
+                            <TextBlock Grid.Row="0" Text="Record transaction" Style="{StaticResource SectionTitle}"
+                                       Margin="0,0,0,14"/>
+
+                            <TextBlock Grid.Row="1" Text="Amount" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Grid.Row="2" Style="{StaticResource ModernTextBox}"
+                                     ctl:InputAssist.Prefix="Rp"
+                                     ctl:InputAssist.Placeholder="0"
+                                     ctl:InputAssist.Thousands="True"
+                                     FontSize="20" FontWeight="SemiBold" MinHeight="50"
+                                     MaxLength="19"
+                                     Text="{Binding AmountText, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <Grid Grid.Row="3" Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.45*" MinWidth="136"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*" MinWidth="120"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Reason" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox Style="{StaticResource ModernTextBox}"
+                                             ctl:InputAssist.Placeholder="Required for expenses, optional for income"
+                                             MaxLength="120"
+                                             Text="{Binding Reason, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Category" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox Style="{StaticResource ModernComboBox}"
+                                              ItemsSource="{Binding Categories}"
+                                              SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Grid.Row="4" Style="{StaticResource ErrorText}" MinHeight="20" Margin="2,10,0,0"
+                                       Text="{Binding Error}"/>
+
+                            <Grid Grid.Row="6" Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Button Grid.Column="0" Style="{StaticResource IncomeButton}"
+                                        Command="{Binding AddIncomeCommand}" MinHeight="48">
+                                    <StackPanel Orientation="Horizontal">
+                                        <ctl:Icon Data="{DynamicResource IconPlus}" IconSize="18"/>
+                                        <TextBlock Text="Income" Margin="8,0,0,0"/>
                                     </StackPanel>
-                                </StackPanel>
-                            </Border>
+                                </Button>
 
-                            <Border Grid.Column="2" CornerRadius="10" Padding="12,10" Background="#26FFFFFF">
-                                <StackPanel Orientation="Horizontal">
-                                    <Border Width="36" Height="36" CornerRadius="8" Background="#33FFFFFF">
-                                        <ctl:Icon Data="{DynamicResource IconArrowDown}" IconSize="18" Foreground="White"
-                                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                                        <TextBlock Text="Total expenses" Foreground="#CCFFFFFF" FontSize="12"/>
-                                        <TextBlock Text="{Binding ExpenseText}" Foreground="White"
-                                                   FontWeight="SemiBold" FontSize="15" Margin="0,1,0,0"/>
+                                <Button Grid.Column="2" Style="{StaticResource ExpenseButton}"
+                                        Command="{Binding AddExpenseCommand}" MinHeight="48">
+                                    <StackPanel Orientation="Horizontal">
+                                        <ctl:Icon Data="{DynamicResource IconMinus}" IconSize="18"/>
+                                        <TextBlock Text="Expense" Margin="8,0,0,0"/>
                                     </StackPanel>
-                                </StackPanel>
-                            </Border>
+                                </Button>
+                            </Grid>
                         </Grid>
-                    </StackPanel>
-                </Border>
+                    </Border>
+                </Grid>
 
-                <Border Grid.Row="2" Style="{StaticResource ElevatedCard}" Padding="26,22">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0" Text="Record transaction" Style="{StaticResource SectionTitle}"
-                                   Margin="0,0,0,16"/>
+                    <Border Grid.Row="0" Style="{StaticResource ElevatedCard}" Padding="20,18,20,10" Margin="0,0,0,18"
+                            Visibility="{Binding HasUpcoming, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Upcoming renewals" Style="{StaticResource SectionTitle}"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                <Button Grid.Column="1" Content="Manage" Style="{StaticResource LinkButton}"
+                                        Command="{Binding ShowSubscriptionsCommand}"
+                                        HorizontalAlignment="Right" Margin="8,-6,-12,-6"/>
+                            </Grid>
 
-                        <TextBlock Grid.Row="1" Text="Amount" Style="{StaticResource FieldLabel}"/>
-                        <TextBox Grid.Row="2" Style="{StaticResource ModernTextBox}"
-                                 ctl:InputAssist.Prefix="Rp"
-                                 ctl:InputAssist.Placeholder="0"
-                                 ctl:InputAssist.Thousands="True"
-                                 FontSize="20" FontWeight="SemiBold" MinHeight="52"
-                                 MaxLength="19"
-                                 Text="{Binding AmountText, UpdateSourceTrigger=PropertyChanged}"/>
+                            <ItemsControl ItemsSource="{Binding Upcoming}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,0,0,12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Row="3" Text="Reason" Style="{StaticResource FieldLabel}" Margin="0,14,0,8"/>
-                        <TextBox Grid.Row="4" Style="{StaticResource ModernTextBox}"
-                                 ctl:InputAssist.Placeholder="Required for expenses, optional for income"
-                                 MaxLength="120"
-                                 Text="{Binding Reason, UpdateSourceTrigger=PropertyChanged}"/>
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13.5"
+                                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                                           TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                                <TextBlock Text="{Binding NextBillingText}" FontSize="11.5" Margin="0,2,0,0"
+                                                           TextTrimming="CharacterEllipsis">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsOverdue}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource ExpenseTextBrush}"/>
+                                                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IsDueToday}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+                                                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
 
-                        <TextBlock Grid.Row="5" Style="{StaticResource ErrorText}" MinHeight="20" Margin="2,10,0,0"
-                                   Text="{Binding Error}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding AmountText}" FontWeight="SemiBold" FontSize="13.5"
+                                                       VerticalAlignment="Center" Margin="0,0,6,0">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{DynamicResource IncomeTextBrush}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsExpense}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource ExpenseTextBrush}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding DataContext.Privacy.IsHidden, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="True">
+                                                                <Setter Property="Effect" Value="{DynamicResource PrivacyBlurSmall}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
 
-                        <Grid Grid.Row="7" Margin="0,14,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="12"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-
-                            <Button Grid.Column="0" Style="{StaticResource IncomeButton}"
-                                    Command="{Binding AddIncomeCommand}" MinHeight="48">
-                                <StackPanel Orientation="Horizontal">
-                                    <ctl:Icon Data="{DynamicResource IconPlus}" IconSize="18"/>
-                                    <TextBlock Text="Income" Margin="8,0,0,0"/>
-                                </StackPanel>
-                            </Button>
-
-                            <Button Grid.Column="2" Style="{StaticResource ExpenseButton}"
-                                    Command="{Binding AddExpenseCommand}" MinHeight="48">
-                                <StackPanel Orientation="Horizontal">
-                                    <ctl:Icon Data="{DynamicResource IconMinus}" IconSize="18"/>
-                                    <TextBlock Text="Expense" Margin="8,0,0,0"/>
-                                </StackPanel>
-                            </Button>
-                        </Grid>
-                    </Grid>
-                </Border>
-            </Grid>
-
-            <Border Grid.Column="2" Style="{StaticResource ElevatedCard}" Padding="24,22,24,8">
-                <DockPanel>
-                    <Grid DockPanel.Dock="Top" Margin="0,0,0,18">
-                        <TextBlock Text="Recent transactions" Style="{StaticResource SectionTitle}"
-                                   VerticalAlignment="Center"/>
-                        <Button Content="View all" Style="{StaticResource LinkButton}"
-                                Command="{Binding ShowAllCommand}"
-                                HorizontalAlignment="Right" Margin="0,-6,-12,-6"/>
-                    </Grid>
-
-                    <Grid ClipToBounds="True">
-                        <ItemsControl ItemsSource="{Binding Recent}"
-                                      ItemTemplate="{StaticResource TransactionCompactTemplate}"
-                                      Focusable="False"/>
-
-                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
-                                    Visibility="{Binding HasRecent, Converter={StaticResource InverseBoolToVisibility}}">
-                            <ctl:Icon Data="{DynamicResource IconInbox}" IconSize="40" StrokeThickness="1.4"
-                                      Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center"/>
-                            <TextBlock Text="No transactions yet" FontWeight="SemiBold" Margin="0,12,0,0"
-                                       HorizontalAlignment="Center"/>
-                            <TextBlock Text="Your latest records will appear here." Style="{StaticResource Caption}"
-                                       Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                            <Button Grid.Column="2" Style="{StaticResource IconButton}" Width="30" Height="30"
+                                                    VerticalAlignment="Center"
+                                                    ToolTip="Record payment now"
+                                                    Command="{Binding DataContext.RecordSubscriptionCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}">
+                                                <ctl:Icon Data="{DynamicResource IconCheck}" IconSize="15"
+                                                          Foreground="{DynamicResource IncomeStrongBrush}"/>
+                                            </Button>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
                         </StackPanel>
-                    </Grid>
-                </DockPanel>
-            </Border>
+                    </Border>
+
+                    <Border Grid.Row="1" Style="{StaticResource ElevatedCard}" Padding="20,20,20,8">
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Recent transactions" Style="{StaticResource SectionTitle}"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                <Button Grid.Column="1" Content="View all" Style="{StaticResource LinkButton}"
+                                        Command="{Binding ShowAllCommand}"
+                                        HorizontalAlignment="Right" Margin="8,-6,-12,-6"/>
+                            </Grid>
+
+                            <Grid>
+                                <ItemsControl ItemsSource="{Binding Recent}"
+                                              ItemTemplate="{StaticResource TransactionCompactTemplate}"
+                                              Focusable="False"/>
+
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,24"
+                                            Visibility="{Binding HasRecent, Converter={StaticResource InverseBoolToVisibility}}">
+                                    <ctl:Icon Data="{DynamicResource IconInbox}" IconSize="40" StrokeThickness="1.4"
+                                              Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="No transactions yet" FontWeight="SemiBold" Margin="0,12,0,0"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Your latest records will appear here." Style="{StaticResource Caption}"
+                                               Margin="0,4,0,0" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </Grid>
         </Grid>
-    </Grid>
+    </ScrollViewer>
 </UserControl>

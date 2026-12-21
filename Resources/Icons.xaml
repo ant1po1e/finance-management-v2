@@ -27,5 +27,8 @@
 
     <Geometry x:Key="IconEye">M2,12 C4.5,7.5 8,5.5 12,5.5 C16,5.5 19.5,7.5 22,12 C19.5,16.5 16,18.5 12,18.5 C8,18.5 4.5,16.5 2,12 Z M12,9 A3,3 0 1 0 12,15 A3,3 0 1 0 12,9</Geometry>
     <Geometry x:Key="IconEyeOff">M2,12 C4.5,7.5 8,5.5 12,5.5 C16,5.5 19.5,7.5 22,12 C19.5,16.5 16,18.5 12,18.5 C8,18.5 4.5,16.5 2,12 Z M12,9 A3,3 0 1 0 12,15 A3,3 0 1 0 12,9 M4,4 L20,20</Geometry>
+    <Geometry x:Key="IconRepeat">M17,2 L21,6 L17,10 M3,11 V9 A4,4 0 0 1 7,5 H21 M7,22 L3,18 L7,14 M21,13 V15 A4,4 0 0 1 17,19 H3</Geometry>
+    <Geometry x:Key="IconPause">M7,5 H10 V19 H7 Z M14,5 H17 V19 H14 Z</Geometry>
+    <Geometry x:Key="IconPlay">M7,5 L19,12 L7,19 Z</Geometry>
 
 </ResourceDictionary>

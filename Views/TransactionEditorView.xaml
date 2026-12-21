@@ -21,59 +21,92 @@
         </EventTrigger>
     </UserControl.Triggers>
 
-    <Border x:Name="Card" Style="{StaticResource ElevatedCard}" CornerRadius="14" Padding="28"
+    <Border x:Name="Card" Style="{StaticResource ElevatedCard}" CornerRadius="14" Padding="26,24"
             RenderTransformOrigin="0.5,0.5">
         <Border.RenderTransform>
             <ScaleTransform ScaleX="1" ScaleY="1"/>
         </Border.RenderTransform>
 
-        <StackPanel>
-            <Grid>
-                <TextBlock Text="{Binding Title}" Style="{StaticResource SectionTitle}" FontSize="18"
-                           VerticalAlignment="Center"/>
-                <Button Style="{StaticResource IconButton}" Command="{Binding CancelCommand}"
-                        HorizontalAlignment="Right" Margin="0,-8,-10,-8" ToolTip="Close">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding Title}" Style="{StaticResource SectionTitle}" FontSize="18"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <Button Grid.Column="1" Style="{StaticResource IconButton}" Command="{Binding CancelCommand}"
+                        HorizontalAlignment="Right" Margin="8,-6,-8,-6" ToolTip="Close">
                     <ctl:Icon Data="{DynamicResource IconClose}" IconSize="18"/>
                 </Button>
             </Grid>
 
-            <TextBlock Text="Type" Style="{StaticResource FieldLabel}" Margin="0,22,0,8"/>
-            <UniformGrid Columns="2">
-                <RadioButton Style="{StaticResource IncomeChip}" Content="Income" GroupName="EditType"
-                             MinHeight="44" HorizontalAlignment="Stretch" Margin="0,0,6,0"
-                             IsChecked="{Binding IsIncome}"/>
-                <RadioButton Style="{StaticResource ExpenseChip}" Content="Expense" GroupName="EditType"
-                             MinHeight="44" HorizontalAlignment="Stretch" Margin="6,0,0,0"
-                             IsChecked="{Binding IsExpense}"/>
-            </UniformGrid>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <TextBlock Text="Type" Style="{StaticResource FieldLabel}" Margin="0,0,0,8"/>
+                    <UniformGrid Columns="2">
+                        <RadioButton Style="{StaticResource IncomeChip}" Content="Income" GroupName="EditType"
+                                     MinHeight="44" HorizontalAlignment="Stretch" Margin="0,0,6,0"
+                                     IsChecked="{Binding IsIncome}"/>
+                        <RadioButton Style="{StaticResource ExpenseChip}" Content="Expense" GroupName="EditType"
+                                     MinHeight="44" HorizontalAlignment="Stretch" Margin="6,0,0,0"
+                                     IsChecked="{Binding IsExpense}"/>
+                    </UniformGrid>
 
-            <TextBlock Text="Amount" Style="{StaticResource FieldLabel}" Margin="0,18,0,8"/>
-            <TextBox x:Name="AmountBox" Style="{StaticResource ModernTextBox}"
-                     ctl:InputAssist.Prefix="Rp"
-                     ctl:InputAssist.Placeholder="0"
-                     ctl:InputAssist.Thousands="True"
-                     FontSize="18" FontWeight="SemiBold" MinHeight="50" MaxLength="19"
-                     Text="{Binding AmountText, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="Amount" Style="{StaticResource FieldLabel}" Margin="0,16,0,8"/>
+                    <TextBox x:Name="AmountBox" Style="{StaticResource ModernTextBox}"
+                             ctl:InputAssist.Prefix="Rp"
+                             ctl:InputAssist.Placeholder="0"
+                             ctl:InputAssist.Thousands="True"
+                             FontSize="18" FontWeight="SemiBold" MinHeight="48" MaxLength="19"
+                             Text="{Binding AmountText, UpdateSourceTrigger=PropertyChanged}"/>
 
-            <TextBlock Text="Reason" Style="{StaticResource FieldLabel}" Margin="0,18,0,8"/>
-            <TextBox Style="{StaticResource ModernTextBox}"
-                     ctl:InputAssist.Placeholder="Transaction reason"
-                     MaxLength="120"
-                     Text="{Binding Reason, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="Reason" Style="{StaticResource FieldLabel}" Margin="0,16,0,8"/>
+                    <TextBox Style="{StaticResource ModernTextBox}"
+                             ctl:InputAssist.Placeholder="Transaction reason"
+                             MaxLength="120"
+                             Text="{Binding Reason, UpdateSourceTrigger=PropertyChanged}"/>
 
-            <TextBlock Text="Date" Style="{StaticResource FieldLabel}" Margin="0,18,0,8"/>
-            <ctl:DateField SelectedDate="{Binding Date, Mode=TwoWay}" Height="46"/>
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-            <TextBlock Style="{StaticResource ErrorText}" Margin="2,14,0,0"
-                       Text="{Binding Error}"
-                       Visibility="{Binding Error, Converter={StaticResource StringToVisibility}}"/>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Category" Style="{StaticResource FieldLabel}" Margin="0,0,0,8"/>
+                            <ComboBox Style="{StaticResource ModernComboBox}" Height="46"
+                                      ItemsSource="{Binding Categories}"
+                                      SelectedItem="{Binding Category, Mode=TwoWay}"/>
+                        </StackPanel>
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,26,0,0">
-                <Button Content="Cancel" Style="{StaticResource SecondaryButton}"
-                        Command="{Binding CancelCommand}" IsCancel="True" MinWidth="96" Margin="0,0,10,0"/>
-                <Button Content="Save" Style="{StaticResource PrimaryButton}"
-                        Command="{Binding ConfirmCommand}" IsDefault="True" MinWidth="110"/>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Date" Style="{StaticResource FieldLabel}" Margin="0,0,0,8"/>
+                            <ctl:DateField SelectedDate="{Binding Date, Mode=TwoWay}" Height="46"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <StackPanel Grid.Row="2">
+                <TextBlock Style="{StaticResource ErrorText}" Margin="2,14,0,0"
+                           Text="{Binding Error}"
+                           Visibility="{Binding Error, Converter={StaticResource StringToVisibility}}"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+                    <Button Content="Cancel" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding CancelCommand}" IsCancel="True" MinWidth="96" Margin="0,0,10,0"/>
+                    <Button Content="Save" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding ConfirmCommand}" IsDefault="True" MinWidth="110"/>
+                </StackPanel>
             </StackPanel>
-        </StackPanel>
+        </Grid>
     </Border>
 </UserControl>

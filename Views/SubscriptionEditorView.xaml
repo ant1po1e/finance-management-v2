@@ -1,0 +1,153 @@
+<UserControl x:Class="TabunganCeritanya.Views.SubscriptionEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="clr-namespace:TabunganCeritanya.Controls"
+             Width="490">
+
+    <UserControl.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="Card" Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" Duration="0:0:0.16"/>
+                    <DoubleAnimation Storyboard.TargetName="Card"
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                     From="0.96" To="1" Duration="0:0:0.16"/>
+                    <DoubleAnimation Storyboard.TargetName="Card"
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                     From="0.96" To="1" Duration="0:0:0.16"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </UserControl.Triggers>
+
+    <Border x:Name="Card" Style="{StaticResource ElevatedCard}" CornerRadius="14" Padding="24,22,24,22"
+            MaxHeight="620" RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform>
+            <ScaleTransform ScaleX="1" ScaleY="1"/>
+        </Border.RenderTransform>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding Title}" Style="{StaticResource SectionTitle}" FontSize="18"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+                <Button Grid.Column="1" Style="{StaticResource IconButton}" Command="{Binding CancelCommand}"
+                        HorizontalAlignment="Right" Margin="0,-6,-8,-6" ToolTip="Close">
+                    <ctl:Icon Data="{DynamicResource IconClose}" IconSize="18"/>
+                </Button>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          Focusable="False">
+                <StackPanel Margin="0,0,2,0">
+                    <TextBlock Text="Type" Style="{StaticResource FieldLabel}" Margin="0,2,0,6"/>
+                    <UniformGrid Columns="2">
+                        <RadioButton Style="{StaticResource ExpenseChip}" Content="Expense" GroupName="SubType"
+                                     MinHeight="40" HorizontalAlignment="Stretch" Margin="0,0,6,0"
+                                     IsChecked="{Binding IsExpense}"/>
+                        <RadioButton Style="{StaticResource IncomeChip}" Content="Income" GroupName="SubType"
+                                     MinHeight="40" HorizontalAlignment="Stretch" Margin="6,0,0,0"
+                                     IsChecked="{Binding IsIncome}"/>
+                    </UniformGrid>
+
+                    <TextBlock Text="Subscription name" Style="{StaticResource FieldLabel}" Margin="0,14,0,6"/>
+                    <TextBox x:Name="NameBox" Style="{StaticResource ModernTextBox}"
+                             ctl:InputAssist.Placeholder="e.g. Netflix, Spotify, Gym, Internet"
+                             MaxLength="80"
+                             Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Text="Amount" Style="{StaticResource FieldLabel}" Margin="0,14,0,6"/>
+                    <TextBox Style="{StaticResource ModernTextBox}"
+                             ctl:InputAssist.Prefix="Rp"
+                             ctl:InputAssist.Placeholder="0"
+                             ctl:InputAssist.Thousands="True"
+                             FontSize="18" FontWeight="SemiBold" MinHeight="46" MaxLength="19"
+                             Text="{Binding AmountText, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Text="Billing cycle &amp; interval" Style="{StaticResource FieldLabel}" Margin="0,14,0,6"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,0,12,0">
+                            <TextBlock Text="Every" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBox Style="{StaticResource ModernTextBox}" Width="56" MinHeight="38" Padding="8,0"
+                                     HorizontalContentAlignment="Center" FontWeight="SemiBold" MaxLength="2"
+                                     Text="{Binding IntervalText, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+
+                        <WrapPanel Grid.Column="1" Margin="0,0,0,-6">
+                            <RadioButton Style="{StaticResource ChipRadio}" Content="Daily" GroupName="SubCycle"
+                                         Padding="12,0" MinHeight="38" Margin="0,0,6,6"
+                                         IsChecked="{Binding Cycle, Converter={StaticResource EnumBool}, ConverterParameter=Daily}"/>
+                            <RadioButton Style="{StaticResource ChipRadio}" Content="Weekly" GroupName="SubCycle"
+                                         Padding="12,0" MinHeight="38" Margin="0,0,6,6"
+                                         IsChecked="{Binding Cycle, Converter={StaticResource EnumBool}, ConverterParameter=Weekly}"/>
+                            <RadioButton Style="{StaticResource ChipRadio}" Content="Monthly" GroupName="SubCycle"
+                                         Padding="12,0" MinHeight="38" Margin="0,0,6,6"
+                                         IsChecked="{Binding Cycle, Converter={StaticResource EnumBool}, ConverterParameter=Monthly}"/>
+                            <RadioButton Style="{StaticResource ChipRadio}" Content="Quarterly" GroupName="SubCycle"
+                                         Padding="12,0" MinHeight="38" Margin="0,0,6,6"
+                                         IsChecked="{Binding Cycle, Converter={StaticResource EnumBool}, ConverterParameter=Quarterly}"/>
+                            <RadioButton Style="{StaticResource ChipRadio}" Content="Yearly" GroupName="SubCycle"
+                                         Padding="12,0" MinHeight="38" Margin="0,0,0,6"
+                                         IsChecked="{Binding Cycle, Converter={StaticResource EnumBool}, ConverterParameter=Yearly}"/>
+                        </WrapPanel>
+                    </Grid>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Next billing date" Style="{StaticResource FieldLabel}" Margin="0,0,0,6"/>
+                            <ctl:DateField SelectedDate="{Binding NextBillingDate, Mode=TwoWay}" Height="46"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Notes (optional)" Style="{StaticResource FieldLabel}" Margin="0,0,0,6"/>
+                            <TextBox Style="{StaticResource ModernTextBox}"
+                                     ctl:InputAssist.Placeholder="Plan or account info"
+                                     MaxLength="100"
+                                     Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <CheckBox IsChecked="{Binding AutoRecord}" Margin="0,16,0,2" Cursor="Hand"
+                              Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13.5"
+                              VerticalContentAlignment="Center">
+                        <TextBlock Text="Automatically record transaction when due" TextWrapping="Wrap" Margin="6,0,0,0"/>
+                    </CheckBox>
+                </StackPanel>
+            </ScrollViewer>
+
+            <StackPanel Grid.Row="2" Margin="0,12,0,0">
+                <TextBlock Style="{StaticResource ErrorText}" Margin="2,0,0,10"
+                           Text="{Binding Error}"
+                           Visibility="{Binding Error, Converter={StaticResource StringToVisibility}}"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                    <Button Content="Cancel" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding CancelCommand}" IsCancel="True" MinWidth="96" Margin="0,0,10,0"/>
+                    <Button Content="Save" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding ConfirmCommand}" IsDefault="True" MinWidth="110"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

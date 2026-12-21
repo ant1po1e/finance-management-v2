@@ -9,6 +9,7 @@ public sealed class AppSettings
     public bool HideBalances { get; set; }
     public string? PinHash { get; set; }
     public string? PinSalt { get; set; }
+    public long MonthlyBudget { get; set; }
 }
 
 public sealed class SettingsService

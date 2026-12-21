@@ -1,9 +1,12 @@
 using System.Windows.Input;
 using TabunganCeritanya.Data;
 using TabunganCeritanya.Helpers;
+using TabunganCeritanya.Models;
 using TabunganCeritanya.Services;
 
 namespace TabunganCeritanya.ViewModels;
+
+public sealed record CategoryBreakdownItem(string Category, string AmountText, string PercentText, double Percent);
 
 public sealed class GraphViewModel : PageViewModel
 {
@@ -18,6 +21,8 @@ public sealed class GraphViewModel : PageViewModel
     private long _totalIncome;
     private long _totalExpense;
     private bool _isNetNegative;
+    private IReadOnlyList<CategoryTotal> _rawCategories = Array.Empty<CategoryTotal>();
+    private IReadOnlyList<CategoryBreakdownItem> _categoryBreakdown = Array.Empty<CategoryBreakdownItem>();
 
     public GraphViewModel(TransactionRepository repository, PrivacyService privacy)
     {
@@ -26,7 +31,10 @@ public sealed class GraphViewModel : PageViewModel
         _privacy.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(PrivacyService.IsHidden))
+            {
                 NotifyAmounts();
+                RebuildCategoryBreakdown();
+            }
         };
 
         PreviousYearCommand = new RelayCommand(() => Year--, () => Year > 2000);
@@ -55,6 +63,18 @@ public sealed class GraphViewModel : PageViewModel
     public string NetText => Display(_totalIncome - _totalExpense);
     public bool IsNetNegative { get => _isNetNegative; private set => Set(ref _isNetNegative, value); }
 
+    public IReadOnlyList<CategoryBreakdownItem> CategoryBreakdown
+    {
+        get => _categoryBreakdown;
+        private set
+        {
+            if (Set(ref _categoryBreakdown, value))
+                OnPropertyChanged(nameof(HasCategoryBreakdown));
+        }
+    }
+
+    public bool HasCategoryBreakdown => _categoryBreakdown.Count > 0;
+
     public ICommand PreviousYearCommand { get; }
     public ICommand NextYearCommand { get; }
 
@@ -69,7 +89,32 @@ public sealed class GraphViewModel : PageViewModel
         _totalExpense = totals.Expense.Sum();
 
         IsNetNegative = _totalIncome - _totalExpense < 0;
+        _rawCategories = _repository.GetExpenseByCategory(Year);
+
         NotifyAmounts();
+        RebuildCategoryBreakdown();
+    }
+
+    private void RebuildCategoryBreakdown()
+    {
+        long total = _rawCategories.Sum(c => c.Amount);
+        if (total <= 0)
+        {
+            CategoryBreakdown = Array.Empty<CategoryBreakdownItem>();
+            return;
+        }
+
+        CategoryBreakdown = _rawCategories
+            .Select(c =>
+            {
+                double pct = (double)c.Amount / total * 100.0;
+                return new CategoryBreakdownItem(
+                    c.Category,
+                    Display(c.Amount),
+                    $"{Math.Round(pct)}%",
+                    pct);
+            })
+            .ToList();
     }
 
     private string Display(long value) => _privacy.IsHidden ? Mask : Formatters.Rupiah(value);

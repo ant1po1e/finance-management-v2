@@ -4,6 +4,7 @@ public enum AppPage
 {
     Dashboard,
     Logs,
+    Subscriptions,
     Graph,
     Settings
 }

@@ -2,6 +2,7 @@ using System.IO;
 using System.Windows.Input;
 using Microsoft.Data.Sqlite;
 using TabunganCeritanya.Data;
+using TabunganCeritanya.Helpers;
 using TabunganCeritanya.Services;
 
 namespace TabunganCeritanya.ViewModels;
@@ -10,24 +11,29 @@ public sealed class SettingsViewModel : PageViewModel
 {
     private readonly ThemeService _theme;
     private readonly SecurityService _security;
+    private readonly SettingsService _settings;
     private readonly BackupService _backup;
     private readonly FileDialogService _files;
     private readonly DialogService _dialogs;
     private readonly ToastService _toast;
     private readonly Database _database;
-    private readonly Action _dataChanged;
+    private readonly Action _dataRestored;
 
-    public SettingsViewModel(ThemeService theme, SecurityService security, BackupService backup,
-        FileDialogService files, DialogService dialogs, ToastService toast, Database database, Action dataChanged)
+    private string _monthlyBudgetText = "";
+
+    public SettingsViewModel(ThemeService theme, SecurityService security, SettingsService settings,
+        BackupService backup, FileDialogService files, DialogService dialogs, ToastService toast,
+        Database database, Action dataRestored)
     {
         _theme = theme;
         _security = security;
+        _settings = settings;
         _backup = backup;
         _files = files;
         _dialogs = dialogs;
         _toast = toast;
         _database = database;
-        _dataChanged = dataChanged;
+        _dataRestored = dataRestored;
 
         _security.PropertyChanged += (_, e) =>
         {
@@ -41,6 +47,8 @@ public sealed class SettingsViewModel : PageViewModel
         SetPinCommand = new AsyncRelayCommand(() => RunPinAsync(PinDialogMode.Set, "PIN lock enabled"));
         ChangePinCommand = new AsyncRelayCommand(() => RunPinAsync(PinDialogMode.Change, "PIN changed"));
         RemovePinCommand = new AsyncRelayCommand(() => RunPinAsync(PinDialogMode.Remove, "PIN lock disabled"));
+        SaveBudgetCommand = new RelayCommand(SaveBudget);
+        ClearBudgetCommand = new RelayCommand(ClearBudget);
         BackupCommand = new AsyncRelayCommand(BackupAsync);
         RestoreCommand = new AsyncRelayCommand(RestoreAsync);
     }
@@ -65,17 +73,56 @@ public sealed class SettingsViewModel : PageViewModel
 
     public string DatabasePath => _database.FilePath;
 
+    public string MonthlyBudgetText
+    {
+        get => _monthlyBudgetText;
+        set => Set(ref _monthlyBudgetText, value);
+    }
+
+    public bool HasBudget => _settings.Current.MonthlyBudget > 0;
+
     public ICommand SetPinCommand { get; }
     public ICommand ChangePinCommand { get; }
     public ICommand RemovePinCommand { get; }
+    public ICommand SaveBudgetCommand { get; }
+    public ICommand ClearBudgetCommand { get; }
     public ICommand BackupCommand { get; }
     public ICommand RestoreCommand { get; }
 
     public override void Refresh()
     {
+        MonthlyBudgetText = _settings.Current.MonthlyBudget > 0
+            ? Formatters.Number(_settings.Current.MonthlyBudget)
+            : "";
+
         OnPropertyChanged(nameof(Theme));
         OnPropertyChanged(nameof(HasPin));
         OnPropertyChanged(nameof(PinStatusText));
+        OnPropertyChanged(nameof(HasBudget));
+    }
+
+    private void SaveBudget()
+    {
+        long budget = Formatters.ParseDigits(MonthlyBudgetText);
+        _settings.Current.MonthlyBudget = budget;
+        _settings.Save();
+
+        MonthlyBudgetText = budget > 0 ? Formatters.Number(budget) : "";
+        OnPropertyChanged(nameof(HasBudget));
+
+        _toast.Show(budget > 0
+            ? $"Monthly budget set to {Formatters.Rupiah(budget)}"
+            : "Monthly budget disabled");
+    }
+
+    private void ClearBudget()
+    {
+        _settings.Current.MonthlyBudget = 0;
+        _settings.Save();
+
+        MonthlyBudgetText = "";
+        OnPropertyChanged(nameof(HasBudget));
+        _toast.Show("Monthly budget cleared");
     }
 
     private async Task RunPinAsync(PinDialogMode mode, string successMessage)
@@ -141,7 +188,7 @@ public sealed class SettingsViewModel : PageViewModel
         try
         {
             _backup.Restore(path);
-            _dataChanged();
+            _dataRestored();
             _toast.Show("Data restored");
         }
         catch (Exception ex) when (ex is SqliteException or IOException or UnauthorizedAccessException)

@@ -12,6 +12,10 @@
         <views:LogsView/>
     </DataTemplate>
 
+    <DataTemplate DataType="{x:Type vm:SubscriptionsViewModel}">
+        <views:SubscriptionsView/>
+    </DataTemplate>
+
     <DataTemplate DataType="{x:Type vm:GraphViewModel}">
         <views:GraphView/>
     </DataTemplate>
@@ -30,6 +34,10 @@
 
     <DataTemplate DataType="{x:Type vm:TransactionEditorViewModel}">
         <views:TransactionEditorView/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:SubscriptionEditorViewModel}">
+        <views:SubscriptionEditorView/>
     </DataTemplate>
 
     <DataTemplate x:Key="TransactionCompactTemplate" DataType="{x:Type vm:TransactionItem}">

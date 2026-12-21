@@ -5,7 +5,7 @@
     <SolidColorBrush x:Key="SurfaceBrush" Color="#121722"/>
     <SolidColorBrush x:Key="SurfaceAltBrush" Color="#181E2B"/>
     <SolidColorBrush x:Key="ControlBgBrush" Color="#1A2132"/>
-    <SolidColorBrush x:Key="LineBrush" Color="#252C3C"/>
+    <SolidColorBrush x:Key="LineBrush" Color="#262E40"/>
     <SolidColorBrush x:Key="ScrimBrush" Color="#B3000000"/>
 
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="#E6E9F0"/>
@@ -35,7 +35,7 @@
         <GradientStop Color="#6D28D9" Offset="1"/>
     </LinearGradientBrush>
 
-    <DropShadowEffect x:Key="CardShadow" BlurRadius="28" ShadowDepth="6" Direction="270"
-                      Color="#000000" Opacity="0.45"/>
+    <DropShadowEffect x:Key="CardShadow" BlurRadius="24" ShadowDepth="4" Direction="270"
+                      Color="#000000" Opacity="0.38"/>
 
 </ResourceDictionary>

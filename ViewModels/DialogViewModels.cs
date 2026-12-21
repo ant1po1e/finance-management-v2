@@ -55,6 +55,7 @@ public sealed class TransactionEditorViewModel : DialogViewModel
     private bool _isExpense;
     private string _amountText;
     private string _reason;
+    private string _category;
     private DateTime? _date;
     private string? _error;
 
@@ -67,8 +68,11 @@ public sealed class TransactionEditorViewModel : DialogViewModel
         _isExpense = original.Type == TransactionType.Expense;
         _amountText = Formatters.Number(original.Amount);
         _reason = original.Reason ?? "";
+        _category = string.IsNullOrWhiteSpace(original.Category) ? "Other" : original.Category!;
         _date = original.Date.Date;
     }
+
+    public string[] Categories => TransactionCategories.All;
 
     public bool IsExpense
     {
@@ -102,6 +106,15 @@ public sealed class TransactionEditorViewModel : DialogViewModel
         set
         {
             if (Set(ref _reason, value)) Error = null;
+        }
+    }
+
+    public string Category
+    {
+        get => _category;
+        set
+        {
+            if (Set(ref _category, value)) Error = null;
         }
     }
 
@@ -149,6 +162,8 @@ public sealed class TransactionEditorViewModel : DialogViewModel
         Type = IsExpense ? TransactionType.Expense : TransactionType.Income,
         Amount = Formatters.ParseDigits(AmountText),
         Reason = string.IsNullOrWhiteSpace(Reason) ? null : Reason.Trim(),
+        Category = string.IsNullOrWhiteSpace(Category) ? null : Category.Trim(),
+        SubscriptionId = _original.SubscriptionId,
         Date = Date!.Value.Date + _timeOfDay
     };
 }
